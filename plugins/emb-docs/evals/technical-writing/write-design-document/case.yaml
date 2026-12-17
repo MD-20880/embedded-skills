@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: write-design-document
+description: 从正式规则与草案整理升级说明，识别证据范围和样例参数。
+tags: [technical-writing, positive, scaffold]
+context:
+  scaffold_script: setup.sh
