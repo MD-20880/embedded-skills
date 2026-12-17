@@ -5,31 +5,37 @@ coverage: partial
 # 可选：启用完整性校验后，每个条目需要由 registry_check.py update 写入 sha256（见 registry-format.md 第 6 节）
 # integrity: sha256
 types:
-  requirement:
-    purpose: "Shared product/system requirements and acceptance goals"
-  reference:
-    purpose: "Versioned external source: datasheets, schematics, standards"
-  design:
-    purpose: "System/architecture designs used as a shared engineering basis"
   decision:
-    purpose: "Architectural decision records with long-term rationale"
-  specification:
+    purpose: "Decision records with long-term rationale"
+  product-definition:
+    purpose: "Product composition, model identifiers, requirements and target behavior"
+  interface-contract:
     purpose: "Normative interface/protocol behavior and compatibility rules"
-  verification:
-    purpose: "Verification plans, criteria and reproducible evidence"
+  hardware-definition:
+    purpose: "Boards, pins, connections and measured constraints"
+  glossary:
+    purpose: "Terms, fields and values with a single authoritative wording"
+  working-rule:
+    purpose: "Team and agent workflow, coding and documentation rules"
+  delivery-note:
+    purpose: "What was delivered at a milestone: versions, behavior, tests, results, known issues"
+  tutorial:
+    purpose: "Flashing, usage and acceptance steps for the receiver"
+  reference:
+    purpose: "Versioned external source kept as-is: datasheets, schematics, standards"
   # 项目可在这里声明更多需要管理的类型
 
 artifacts:
-  - id: SYS-LINK-001
-    type: design
-    path: docs/design/link-architecture.md
+  - id: HW-BOARD-A-001
+    type: hardware-definition
+    path: docs/hardware/board-rev-a.md
     status: draft
     scope: ["project"]
     # 可选关系字段（registry-format.md 第 7 节）：只写真实存在的关系
     depends_on: [SPEC-LINK-001]
 
   - id: SPEC-LINK-001
-    type: specification
+    type: interface-contract
     path: docs/protocols/link-v1.md
     status: draft
     scope: ["product:prototype", "board:rev-a"]

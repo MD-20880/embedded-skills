@@ -6,7 +6,7 @@
 
 ### 新增
 
-- `technical-writing` 新增[文档种类](skills/technical-writing/references/document-kinds.md)：正式文档固定为决策、定义、交付三大类共八种，并列出不写成文档的内容和归属层级。
+- `technical-writing` 新增[文档种类](skills/technical-writing/references/document-kinds.md)：正式文档固定为决策、定义、交付三大类共八种，并列出不写成文档的内容和归属层级（产品级文档放在独立的文档仓库）。
 
 ### 变更
 
