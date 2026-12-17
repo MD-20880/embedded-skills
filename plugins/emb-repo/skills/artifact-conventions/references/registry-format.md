@@ -78,7 +78,7 @@ schema_version: 1
 integrity: sha256          # 启用后，每个条目都必须有 sha256
 artifacts:
   - id: SPEC-LINK-001
-    type: specification
+    type: goal
     path: docs/protocols/link-v1.md
     status: active
     scope: ["project"]
@@ -153,7 +153,7 @@ hash 变化只说明“受控文件变了”，**不说明改得对、也不说�
 
 ### 7.2 层（可选）
 
-项目要检查文档分层时，在顶层声明 `layers`，为每个类型给默认层，个别条目用自己的 `layer` 覆盖（例如同为 `design`，联合文档在系统层、模块文档在模块层）：
+项目要检查文档分层时，在顶层声明 `layers`，为每个类型给默认层，个别条目用自己的 `layer` 覆盖（例如同为 `goal`，跨模块的联合约定在系统层、单个模块对外的接口在接口层）：
 
 ```yaml
 layers:
@@ -162,12 +162,11 @@ layers:
   module:    {may_depend_on: [product, interface]}
   interface: {may_depend_on: [product]}
 types:
-  requirement:   {purpose: "...", layer: product}
-  design:        {purpose: "...", layer: module}
-  specification: {purpose: "...", layer: interface}
+  goal: {purpose: "...", layer: interface}
+  fact: {purpose: "...", layer: module}
 artifacts:
   - id: SYS-LINK-001
-    type: design
+    type: goal
     layer: system
     depends_on: [AUD-001, DISP-001, IF-LINK-001]
     # 其余字段略
