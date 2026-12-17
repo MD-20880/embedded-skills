@@ -22,11 +22,11 @@
 
 | 用途 | 标准 | 适用的文档 |
 | --- | --- | --- |
-| 条款用词 | GB/T 1.1—2020《标准化工作导则 第1部分：标准化文件的结构和起草规则》附录 C。英文文档用 RFC 2119 和 RFC 8174 | 定义类、阶段交付说明中的判据 |
-| 行为和需求句式 | EARS（Easy Approach to Requirements Syntax，Mavin 等，2009，DOI 10.1109/RE.2009.9） | 产品定义、接口契约中的行为条款 |
-| 教程与操作文档的划分 | [Diátaxis](https://diataxis.fr/) | 操作教程 |
-| 操作步骤的写法 | [Google developer documentation style guide](https://developers.google.com/style) | 操作教程 |
-| 决策记录格式 | `emb-design:adr-write` | 决策记录 |
+| 条款用词 | GB/T 1.1—2020《标准化工作导则 第1部分：标准化文件的结构和起草规则》附录 C。英文文档用 RFC 2119 和 RFC 8174 | 目标文档 |
+| 行为和需求句式 | EARS（Easy Approach to Requirements Syntax，Mavin 等，2009，DOI 10.1109/RE.2009.9） | 目标文档中的行为条款 |
+| 教程与操作文档的划分 | [Diátaxis](https://diataxis.fr/) | 交付文档中的操作教程 |
+| 操作步骤的写法 | [Google developer documentation style guide](https://developers.google.com/style) | 交付文档中的操作教程 |
+| 决策记录格式 | `emb-design:adr-write` | 结论文档中的决策 |
 
 ## 条款用词
 
@@ -64,9 +64,9 @@
 
 ## 操作教程
 
-操作教程按 Diátaxis 区分两种内容，不混写：带读者完成一次完整过程的教程，和解决某个具体任务的操作指南。参考信息和原理解释放在定义类文档或决策记录中，教程只链接不复述。
+操作教程按 Diátaxis 区分两种内容，不混写：带读者完成一次完整过程的教程，和解决某个具体任务的操作指南。参考信息和原理解释放在目标、事实或结论文档中，教程只链接不复述。
 
-步骤的写法按 Google developer documentation style guide：使用主动语态，条件写在指令之前，有顺序的步骤用编号列表。步骤使用祈使句，可使用第二人称。定义类文档不使用第二人称。
+步骤的写法按 Google developer documentation style guide：使用主动语态，条件写在指令之前，有顺序的步骤用编号列表。步骤使用祈使句，可使用第二人称。其他文档不使用第二人称。
 
 ## 术语与证据
 

@@ -31,7 +31,7 @@
 | `/emb-docs:technical-writing rewrite 将以下草稿改成正式规范` | 保留数值边界、例外和约束强度的修订稿 |
 | `/emb-docs:technical-writing review docs/update.md` | 按位置列出问题、影响和建议，不修改文件 |
 
-正式文档固定为决策、定义、交付三大类共八种，见[文档种类](skills/technical-writing/references/document-kinds.md)。现状和实现说明按一次性快照交付，不作为长期维护的文档。
+文档分为目标、事实、交付、结论四种，见[文档种类](skills/technical-writing/references/document-kinds.md)。代码现状的说明按一次性快照交付。
 
 可直接用自然语言指定任务。普通技术问答、代码审查和方案选型不触发。仅提供独立材料时可直接处理，无需项目画像。
 

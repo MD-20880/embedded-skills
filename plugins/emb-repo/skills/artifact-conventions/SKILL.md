@@ -40,7 +40,7 @@ allowed-tools: Read Glob Grep Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/registry_
 
 ### 2. 由文件的工程职责判断类型，而不是扩展名
 
-1. 对照登记表 `types` 与 [type-guide.md](references/type-guide.md) 的推荐类型：决策记录、产品定义、接口契约、硬件定义、术语和数据字典、工作规则、阶段交付说明、操作教程，以及外部原件；现状和实现说明、测试记录不设类型；项目可声明更多类型，如风险分析、生产规范或校准记录。
+1. 对照登记表 `types` 与 [type-guide.md](references/type-guide.md) 的推荐类型：目标、事实、交付、结论，以及外部原件；代码现状的说明和测试记录不设类型；项目可声明更多类型，如风险分析、生产规范或校准记录。
 2. 项目声明的受管理类型优先；即使一份文件是 `.md`，仅用于临时记录也不能据此强制纳管。已经承担正式契约/验收/外部依据职责的文件，不得因缺少既有登记而默认为普通文件。
 3. 文件目标或适用范围含混时，列明假设并请用户确认，不擅自将草案升级为批准文件。详见 [type-guide.md](references/type-guide.md)。
 

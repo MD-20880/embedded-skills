@@ -5,29 +5,21 @@ coverage: partial
 # 可选：启用完整性校验后，每个条目需要由 registry_check.py update 写入 sha256（见 registry-format.md 第 6 节）
 # integrity: sha256
 types:
-  decision:
-    purpose: "Decision records with long-term rationale"
-  product-definition:
-    purpose: "Product composition, model identifiers, requirements and target behavior"
-  interface-contract:
-    purpose: "Normative interface/protocol behavior and compatibility rules"
-  hardware-definition:
-    purpose: "Boards, pins, connections and measured constraints"
-  glossary:
-    purpose: "Terms, fields and values with a single authoritative wording"
-  working-rule:
-    purpose: "Team and agent workflow, coding and documentation rules"
-  delivery-note:
-    purpose: "What was delivered at a milestone: versions, behavior, tests, results, known issues"
-  tutorial:
-    purpose: "Flashing, usage and acceptance steps for the receiver"
+  goal:
+    purpose: "What we want: requirements, specifications, interfaces, designs"
+  fact:
+    purpose: "Physical facts with sources: boards, parts, pins, connections, limits"
+  delivery:
+    purpose: "What was delivered at a milestone, compared against goals"
+  conclusion:
+    purpose: "Question, conclusion, basis and how to reproduce; includes decisions"
   reference:
     purpose: "Versioned external source kept as-is: datasheets, schematics, standards"
   # 项目可在这里声明更多需要管理的类型
 
 artifacts:
   - id: HW-BOARD-A-001
-    type: hardware-definition
+    type: fact
     path: docs/hardware/board-rev-a.md
     status: draft
     scope: ["project"]
@@ -35,14 +27,14 @@ artifacts:
     depends_on: [SPEC-LINK-001]
 
   - id: SPEC-LINK-001
-    type: interface-contract
+    type: goal
     path: docs/protocols/link-v1.md
     status: draft
     scope: ["product:prototype", "board:rev-a"]
     revision: "0.1"
 
   - id: ADR-0001
-    type: decision
+    type: conclusion
     path: docs/adr/0001-link-strategy.md
     status: draft
     scope: ["project"]

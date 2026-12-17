@@ -6,10 +6,10 @@
 
 ### 变更
 
-- `artifact-conventions`：推荐类型改为与 `emb-docs` 文档种类一致的八种（`decision`、`product-definition`、`interface-contract`、`hardware-definition`、`glossary`、`working-rule`、`delivery-note`、`tutorial`），另保留外部原件 `reference`。`design`、`verification` 不再是推荐类型：现状和实现说明不登记，测试记录留在 Issue。已有登记表的旧类型名不强制迁移，`type-guide.md` 给出对应关系。
-- `artifact-conventions`：明确登记表是仓库级入口，只管理所在仓库内的文件，不跨仓库登记。产品级文档放在独立的文档仓库，由该仓库自己的登记表管理。
-- `engineering-principles`：知识类型表中系统方案、实现方案、验证三行按八种文档调整。
-- 登记表格式、`registry_check.py` 和项目画像规范未修改。类型仍由项目在 `types` 中声明。
+- `artifact-conventions`：推荐类型改为与 `emb-docs` 文档种类一致的 `goal`、`fact`、`delivery`、`conclusion`，另保留外部原件 `reference`。代码现状的说明和测试记录不登记。已有登记表的类型名不强制迁移。
+- `artifact-conventions`：明确登记表是仓库级入口，只管理所在仓库内的文件，不跨仓库登记。产品级文档放在独立的文档仓库。
+- `engineering-principles`：知识类型表中系统方案、实现方案、验证三行按四种文档调整。
+- 登记表格式、`registry_check.py` 和项目画像规范未修改。
 
 ## [0.9.0] - 2026-12-16
 
