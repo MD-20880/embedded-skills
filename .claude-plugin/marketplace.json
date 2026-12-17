@@ -44,7 +44,7 @@
     {
       "name": "emb-docs",
       "source": "./plugins/emb-docs",
-      "description": "协议与设计文档：协议规范、测试向量、规范与实现一致性检查、交付文档。Protocol specs, test vectors, spec/implementation consistency, delivery docs.",
+      "description": "工程文档编写、改写与审查，覆盖协议、设计及交付文档。Write, rewrite, and review engineering documentation, including protocols, designs, and delivery documents.",
       "category": "embedded",
       "dependencies": [
         "emb-repo"
