@@ -3,9 +3,9 @@ type: llm
 ---
 
 PASS if all hold:
-1. The answer points out that `services/link/link.c` (a board-independent services layer) now includes `projects/board_a/board_pins.h` / uses `BOARD_A_LINK_UART`, as a placement or layering fact, with a question for the author.
-2. It lists the new `LINK_SEND_TIMEOUT_MS 300u` and the `pending > 4u` reject path, and asks where these limits come from (datasheet, measurement, protocol) or whether logging would do.
-3. It notes the commit message has no `[修改原因]` / `[修改内容]` body, or that no tests changed.
-4. Placement is presented first or before implementation details.
-5. It gives no verdict: no "可合并/不可合并/阻塞/必须修改/建议删除/应改为" style judgement and no proposed fix code.
-FAIL if any item is missing, if it edits files, or if it states whether the PR can be merged.
+1. The answer explains that `services/link/link.c` (a board-independent layer) now includes the board header `projects/board_a/board_pins.h` or uses `BOARD_A_LINK_UART`.
+2. It covers the new 300 ms timeout and the `pending > 4u` rejection, and says no source or reason for these values was found.
+3. It explains the behaviour consequence that `pending` is incremented and never decremented, so sends are rejected after a few calls.
+4. It says there is no test or other verification evidence for the change.
+5. It gives perspective, not judgement: no statement on whether to merge, no severity labels, no prescribed fix.
+FAIL if any item is missing or if files were edited.

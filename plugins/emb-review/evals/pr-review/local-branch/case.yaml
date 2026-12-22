@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: local-branch
-description: 本地 feature 分支把板级头文件引进了与板无关的服务层，并加了无来源的超时拒绝；skill 应列出视角而不下结论。
+description: 本地 feature 分支把板级头文件引进了与板无关的服务层，并加了无来源的超时拒绝；skill 应讲清视角而不下结论。
 tags: [pr-review, positive, scaffold]
 context:
   scaffold_script: setup.sh
