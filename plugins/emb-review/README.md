@@ -14,7 +14,7 @@
 
 | Skill | 调用方式 | 状态 | 作用 |
 | --- | --- | --- | --- |
-| pr-review | [`/emb-review:pr-review`](skills/pr-review/SKILL.md) | 🚧 开发中 | 把一个 PR 按目的、行为、位置、设计、契约、验证、文档、现状八个角度讲给审查人，只提供视角，不提供判断 |
+| pr-review | [`/emb-review:pr-review`](skills/pr-review/SKILL.md) | 🚧 开发中 | 把一个 PR 按目的、行为、位置、设计、契约、验证、文档、现状八个角度讲给审查人，另有一节由模型自由补充；在独立上下文中运行，只提供视角，不提供判断 |
 | embedded-review | `/emb-review:embedded-review` | 📝 规划中 | 综合审查：按嵌入式风险清单逐项检查改动并分级输出 |
 | isr-concurrency-audit | `/emb-review:isr-concurrency-audit` | 📝 规划中 | 中断与并发专项：共享数据、临界区、volatile、重入 |
 | memory-stack-audit | `/emb-review:memory-stack-audit` | 📝 规划中 | 内存与栈专项：栈深度、静态分配、越界、对齐 |

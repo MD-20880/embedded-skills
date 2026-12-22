@@ -1,14 +1,20 @@
 ---
 name: pr-review
-description: 把一个 PR 按固定的几个角度讲给审查人听，帮他看清 PR 的现状并自己下判断；只提供视角，不提供判断。Walk a human reviewer through a pull request from a fixed set of angles, giving perspective instead of a verdict.
+description: 在不带对话背景的独立上下文中审视一个 PR，按固定的几个角度讲给审查人听；只提供视角，不提供判断。返回的报告应原样、完整地转给审查人。Walk a human reviewer through a pull request from a fixed set of angles, in a fresh context, giving perspective instead of a verdict. Relay the returned report to the reviewer verbatim and in full.
 when_to_use: 审查人要审 PR、想看清一个 PR 的现状时使用。触发语如“review 一下 #123”“过一下这个 PR”“这个 PR 现在什么情况”“帮我审这个 PR”；"review PR 123", "walk me through this PR", "what is the state of this PR". 不用于修改 PR 的代码，也不用于往 PR 上发评审意见。
 argument-hint: "[PR 编号、链接或分支]"
+context: fork
+agent: general-purpose
 allowed-tools: Read Glob Grep Bash(git diff *) Bash(git log *) Bash(git show *)
 ---
 
 # PR 审查视角（pr-review）
 
+审查对象：$ARGUMENTS（为空时取当前分支对应的 PR）。
+
 审查人手动触发一次，得到这个 PR 的完整视角，读完能自己判断。每次都把下面的角度讲到；怎么讲、讲多长、用什么形式，由你按这个 PR 的内容决定。
+
+你在独立的上下文中运行，没有参与过这个 PR，也看不到触发它的对话。只依据仓库、PR 和 issue 中的内容；作者没有写进这些地方的背景，按“没有写明”告诉审查人。
 
 **提供视角，不提供判断。** 讲清事实、来龙去脉、取舍的两面和还没有答案的问题。能否合并、问题轻重、该怎么改，由审查人决定。
 
@@ -18,7 +24,7 @@ allowed-tools: Read Glob Grep Bash(git diff *) Bash(git log *) Bash(git show *)
    - 存在：以其中事实为准。发现画像与代码不一致时以代码为准，并在结尾提示用户运行 `/emb-repo:project-profile update`。
    - 不存在：按需最小化探索仓库，并在结尾建议用户运行 `/emb-repo:project-profile`。不要因为缺少画像而中止任务。
 2. **读 PR**：读描述、提交、完整 diff、已有评论和关联 issue，再读改动处的上下文和调用方。描述里的说法以代码核对。改动很大时按提交读，分清搬移的代码和新写的代码。
-3. **按角度讲给审查人**：直接在对话中回复。
+3. **按角度讲给审查人**：最终回复就是报告全文，会原样转给审查人。
 
 ## 要呈现的角度
 
@@ -33,7 +39,9 @@ allowed-tools: Read Glob Grep Bash(git diff *) Bash(git log *) Bash(git show *)
 | 文档 | 哪些规范、接口文档和说明随之改变，与代码是否一致；受控文件是否按项目规则登记 |
 | 现状 | 审的是哪个提交；检查、评论、冲突和前置 PR 的情况；合入前后各还剩什么事 |
 
-某个角度在这个 PR 里没有内容时，一句话带过。角度之外有审查人需要知道的，照样讲。
+某个角度在这个 PR 里没有内容时，一句话带过。
+
+**自由补充**：八个角度之后单列一节，由你根据这个 PR 的特殊性决定写什么，例如这类改动特有的风险、值得一起看的历史、换一个角色来看会注意到的事。只写前面角度没有讲到的内容；没有就写一句没有。
 
 ## 讲法
 
@@ -44,11 +52,11 @@ allowed-tools: Read Glob Grep Bash(git diff *) Bash(git log *) Bash(git show *)
 - 有争议的取舍，把两边的理由都讲出来，以问题收尾。
 - 引用已有评审时写明是谁或哪个工具写的；同一账号下的评审可能由 AI 工具发出。
 
-讲完后审查人会接着追问，围绕追问继续查代码回答。结尾注明所用模型。
+结尾注明审的提交和所用模型。
 
 ## 自检
 
-- [ ] 八个角度都讲到了，没有内容的也交代了一句
+- [ ] 八个角度和自由补充都讲到了，没有内容的也交代了一句
 - [ ] 没有合并建议、严重级别或修改方案
 - [ ] 描述中的关键说法核对过代码，不一致处已讲明
 
