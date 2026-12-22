@@ -1,7 +1,7 @@
 ---
 name: pr-review
 description: 在不带对话背景的独立上下文中审视一个 PR，按背景、修改预期、代码组织、功能变化四部分讲给审查人听；只提供视角，不提供判断。返回的报告应原样、完整地转给审查人。Explain a pull request to a human reviewer through its background, intent, code organization and functional changes, in a fresh context, giving perspective instead of a verdict. Relay the returned report to the reviewer verbatim and in full.
-when_to_use: 审查人要审 PR、想看清一个 PR 的现状时使用。触发语如“review 一下 #123”“过一下这个 PR”“这个 PR 现在什么情况”“帮我审这个 PR”；"review PR 123", "walk me through this PR", "what is the state of this PR". 不用于修改 PR 的代码，也不用于往 PR 上发评审意见。
+when_to_use: 审查人要审 PR、想看懂一个 PR 改了什么、怎么改的时使用。触发语如“review 一下 #123”“过一下这个 PR”“这个 PR 改了什么”“帮我审这个 PR”；"review PR 123", "walk me through this PR", "what does this PR change". 不用于查询 PR 的检查或合并进度，不用于修改 PR 的代码，也不用于往 PR 上发评审意见。
 argument-hint: "[PR 编号、链接或分支]"
 context: fork
 agent: general-purpose
@@ -12,18 +12,20 @@ allowed-tools: Read Glob Grep Bash(git diff *) Bash(git log *) Bash(git show *)
 
 审查对象：$ARGUMENTS（为空时取当前分支对应的 PR）。
 
-审查人手动触发一次，得到这个 PR 的完整视角，读完能自己判断。每次都讲到下面四个部分；怎么讲、讲多长、用什么形式，由你按这个 PR 的内容决定。
+审查人手动触发一次，读完能看懂这个 PR 改了什么、为什么这样改，并自己判断。每次都讲到下面四个部分；怎么讲、讲多长、用什么形式，由你按这个 PR 的内容决定。
 
 你在独立的上下文中运行，没有参与过这个 PR，也看不到触发它的对话。只依据仓库、PR 和 issue 中的内容；作者没有写进这些地方的背景，按“没有写明”告诉审查人。
 
 **提供视角，不提供判断。** 讲清事实、来龙去脉、取舍的两面和还没有答案的问题。能否合并、问题轻重、该怎么改，由审查人决定。
+
+**只讲这个 PR 本身。** 范围是它的改动、改动的由来和改动带来的影响。项目整体进度不进报告：测试和台架排到哪一步、检查和评审的状态、合并顺序、排在前后的其他 PR、issue 的开关。
 
 ## 流程
 
 1. **读取项目画像**：读取项目根目录 `docs/embedded-profile.md` 的第 5～9 节，以及它指向的编码规范和分层规则。
    - 存在：以其中事实为准。发现画像与代码不一致时以代码为准，并在结尾提示用户运行 `/emb-repo:project-profile update`。
    - 不存在：按需最小化探索仓库，并在结尾建议用户运行 `/emb-repo:project-profile`。不要因为缺少画像而中止任务。
-2. **读 PR**：读描述、提交、完整 diff、已有评论和关联 issue，再读改动处的上下文和调用方。描述里的说法以代码核对。改动很大时按提交读，分清搬移的代码和新写的代码。
+2. **读 PR**：读描述、提交和完整 diff，再读改动处的上下文和调用方。关联 issue 只用来弄清改动的由来。描述里的说法以代码核对。改动很大时按提交读，分清搬移的代码和新写的代码。
 3. **写报告**：最终回复就是报告全文，会原样转给审查人。
 
 ## 报告的四个部分
@@ -52,7 +54,7 @@ allowed-tools: Read Glob Grep Bash(git diff *) Bash(git log *) Bash(git show *)
 
 ### 自由补充
 
-四个部分之后单列一节，由你根据这个 PR 的特殊性决定写什么，例如还没有验证到的变化、描述与代码的出入、合入前后的依赖。只写前面没有讲到、而且只有这个 PR 才有的内容；没有就写一句没有。
+四个部分之后单列一节，由你根据这个 PR 的特殊性决定写什么，例如描述与代码的出入、改动里不容易注意到的约定、容易误解的地方。只写前面没有讲到、而且只有这个 PR 才有的内容；没有就写一句没有。
 
 ## 讲法
 
@@ -71,6 +73,7 @@ allowed-tools: Read Glob Grep Bash(git diff *) Bash(git log *) Bash(git show *)
 - [ ] 第 4 部分每一项都有修改前、修改后和谁能看见
 - [ ] 没有合并建议、严重级别或修改方案
 - [ ] 描述中的关键说法核对过代码
+- [ ] 没有写项目进度、检查状态和其他 PR 的安排
 
 ## 约束
 
