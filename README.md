@@ -52,7 +52,7 @@ claude plugin marketplace add MD-20880/embedded-skills --scope project
 | [emb-design](plugins/emb-design/README.md) | 方案设计 | — | 需求拆解、方案对比与选型、资源预算、ADR |
 | [emb-drivers](plugins/emb-drivers/README.md) | 外设驱动开发 | — | 从手册到驱动、寄存器映射、跨 MCU 移植 |
 | [emb-bringup](plugins/emb-bringup/README.md) | 板级 bring-up 与验证 | — | 上电清单、验证程序、软硬件问题定位、验证记录 |
-| [emb-review](plugins/emb-review/README.md) | 嵌入式代码审查 | — | 中断与并发、内存与栈、可移植性专项审查 |
+| [emb-review](plugins/emb-review/README.md) | 嵌入式代码审查 | pr-review（开发中） | PR 审查视角；中断与并发、内存与栈、可移植性专项审查 |
 | [emb-docs](plugins/emb-docs/README.md) | 协议与设计文档 | — | 协议规范、测试向量、规范与实现一致性、交付文档 |
 | [emb-project](plugins/emb-project/README.md) | 项目管理 | `issue-tracking` | issue（问题、验证、缺陷、任务）、证据等级、总览、EVT/DVT 阶段门禁 |
 
