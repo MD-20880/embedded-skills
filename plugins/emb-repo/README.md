@@ -62,7 +62,7 @@ hook 只读取插件自身文件和项目登记表，不审批、不拦截、不
 
 ## 受管理工程文件（Artifact Conventions）
 
-创建需求、设计、ADR、协议、验证计划等工程文件时，先识别当前项目已声明的管理类型。符合类型的文件，默认在同一次变更中维护该项目**唯一的 YAML 工程文件登记入口**（推荐 `docs/engineering-artifacts.yaml`）；普通源码、脚本和随手笔记不被额外要求登记。
+创建目标、事实、交付、结论等工程文件时，先识别当前项目已声明的管理类型。符合类型的文件，默认在同一次变更中维护该仓库**唯一的 YAML 工程文件登记入口**（推荐 `docs/engineering-artifacts.yaml`）；普通源码、脚本和随手笔记不被额外要求登记。
 
 登记表管理稳定 ID、类型、相对路径、通用生命周期和适用范围；专业文件管理内容、专属批准状态及证据。可用 [示例](skills/artifact-conventions/assets/engineering-artifacts.example.yaml) 从零建立，但不要把示例当成已部署的项目事实。登记表不同于普通文档导航索引；细节见 `/emb-repo:artifact-conventions`。
 
