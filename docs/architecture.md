@@ -121,6 +121,6 @@ embedded-skills（本仓库 = 插件市场）
 
 ## 6. 演进方向
 
-- **共享概念**：`emb-project:issue-tracking` 定义的证据等级（L0–L4）和“结论绑定适用对象（板、硬件版本、固件版本）”适用于整个集合。后续 `emb-bringup`、`emb-review` 的 skill 在给出结论时沿用同一套等级与写法，引用 [method.md 第 7 章](../plugins/emb-project/skills/issue-tracking/references/method.md#7-证据等级)，不另起定义。
+- **共享概念**：`emb-project:issue-tracking` 定义的证据等级（L0–L4）和“结论绑定适用对象（板、硬件版本、固件版本）”适用于整个集合。后续 `emb-bringup`、`emb-review` 的 skill 在给出结论时沿用同一套等级与写法，引用 [证据等级](../plugins/emb-project/skills/issue-tracking/SKILL.md#证据等级)，不另起定义。
 - 积累到一定数量的 skill 后，评估是否增加跨插件的 agent（如串起“方案→驱动→验证→文档”的端到端流程）。
 - 当多个 skill 共享同一份参考资料（如通用的嵌入式审查清单）时，放在被依赖插件中，通过符号链接共享（市场内的符号链接在安装时会被解引用复制）。

@@ -2,6 +2,22 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.4.0] - 2026-12-24
+
+### 变更
+
+- `issue-tracking` 精简为七条规则，以及类型、缺陷处置、状态和证据等级的定义。不再读取项目画像。
+- 用户要求新建、修改或关闭 issue 时直接执行，不再逐步等待确认。
+- 正文模板从 `assets/templates/` 移到 `assets/`。
+- `agent-tasks` 改为引用 `issue-tracking` 的“证据等级”一节。
+
+### 移除
+
+- `references/method.md`、`references/examples.md` 和分步工作流。
+- GitHub issue 表单 `assets/github/*.yml`，内容与正文模板重复。
+- `[话题]` 标题前缀、标签分组和写作风格要求。写作风格见 `emb-docs:writing-style`。
+- `scripts/selfcheck.py`，其检查对象已移除。
+
 ## [0.3.0] - 2026-10-28
 
 ### 新增

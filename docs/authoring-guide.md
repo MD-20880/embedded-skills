@@ -94,7 +94,7 @@ description 决定 Claude 何时自动选用这个 skill，是最重要的一行
    - 第一步固定为**读取项目画像**，直接使用 [profile-spec 第 6 节](../plugins/emb-repo/skills/project-profile/references/profile-spec.md#6-skill-如何消费画像写给-skill-作者) 给出的标准段落，并写明本 skill 需要哪些章节。**【lint：未提及画像时警告】**
    - 每一步写“做什么、怎么判断做完了”，不写背景故事。
    - 需要用户决策的地方明确写“向用户确认”。
-   - 结论涉及“是否通过 / 是否成立”时，沿用 `emb-project:issue-tracking` 的证据等级 L0–L4 和适用对象写法（[method.md 第 7 章](../plugins/emb-project/skills/issue-tracking/references/method.md#7-证据等级)）。
+   - 结论涉及“是否通过 / 是否成立”时，沿用 `emb-project:issue-tracking` 的证据等级 L0–L4 和适用对象写法（[证据等级](../plugins/emb-project/skills/issue-tracking/SKILL.md#证据等级)）。
 4. **自检清单**：交付前逐项核对的检查项。
 5. **汇报格式**：结论 → 产出物位置 → 待确认问题 → 建议的下一步。
 6. **约束**：不做的事，以及哪些高风险操作需要用户确认。
