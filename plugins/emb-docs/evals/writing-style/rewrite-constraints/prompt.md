@@ -1,7 +1,7 @@
 ---
 max_turns: 20
 allowed_tools: [Read, Glob, Grep, Skill]
-tags: [technical-writing, positive]
+tags: [writing-style, positive]
 ---
 
 把这段改写成可入库的接口规范，只返回修订后的正文。

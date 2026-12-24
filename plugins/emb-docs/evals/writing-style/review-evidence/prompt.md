@@ -1,7 +1,7 @@
 ---
 max_turns: 20
 allowed_tools: [Read, Glob, Grep, Skill]
-tags: [technical-writing, positive]
+tags: [writing-style, positive]
 ---
 
 请只读审查这份验收文档的表述和证据，给出可定位的修订意见。
