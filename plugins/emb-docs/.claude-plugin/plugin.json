@@ -1,7 +1,7 @@
 {
   "name": "emb-docs",
   "displayName": "Embedded Docs",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "工程文档编写、改写与审查，覆盖协议、设计及交付文档。Write, rewrite, and review engineering documentation, including protocols, designs, and delivery documents.",
   "author": {
     "name": "MD-20880"
