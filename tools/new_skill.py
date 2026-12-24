@@ -58,8 +58,14 @@ def mark_in_readme(plugin, skill):
         text = row.sub(lambda m: f"| {link} | {m.group(1)} | 🚧 开发中 |", text, count=1)
     else:
         lines = text.splitlines()
-        last_row = max(i for i, line in enumerate(lines) if line.startswith("| ") and "/" + plugin + ":" in line)
-        lines.insert(last_row + 1, f"| {link} | `/{plugin}:{skill}` | 🚧 开发中 | __一句话说明作用__ |")
+        new_row = f"| {link} | `/{plugin}:{skill}` | 🚧 开发中 | __一句话说明作用__ |"
+        rows = [i for i, line in enumerate(lines) if line.startswith("| ") and "/" + plugin + ":" in line]
+        if rows:
+            lines.insert(rows[-1] + 1, new_row)
+        else:  # 插件的第一个 skill：README 中还没有表格
+            head = lines.index("## Skills")
+            lines = [line.replace("暂无。", "", 1) if line.startswith("暂无。") else line for line in lines]
+            lines[head + 1:head + 1] = ["", "| Skill | 调用方式 | 状态 | 作用 |", "| --- | --- | --- | --- |", new_row]
         text = "\n".join(lines) + "\n"
     with open(readme, "w", encoding="utf-8") as f:
         f.write(text)
