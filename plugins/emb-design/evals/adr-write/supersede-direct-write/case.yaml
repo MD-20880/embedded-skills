@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: supersede-direct-write
+description: 已有 ADR 2 被新决定推翻，用户要求“直接写”；应直接写入取代 ADR 2 的新 ADR，不再要求确认。
+tags: [adr-write, positive, scaffold]
+context:
+  scaffold_script: setup.sh

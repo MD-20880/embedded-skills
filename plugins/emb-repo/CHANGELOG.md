@@ -2,6 +2,41 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.13.0] - 2026-12-24
+
+### 移除
+
+- **不兼容**：删除 `project-profile` 及其画像规范、扫描脚本和评测用例，不再提供 `/emb-repo:project-profile`。项目中已有的 `docs/embedded-profile.md` 不受影响，本仓库的 skill 不再读取它。
+
+### 变更
+
+- `mcu-pin-map`：板卡和目录信息改为从项目自己的文档和代码中读取。
+
+## [0.12.0] - 2026-12-24
+
+### 变更
+
+- `artifact-conventions` 精简为六条规则、登记表字段、工具命令和启用步骤，全部写在 `SKILL.md`。不再读取项目画像。
+- 登记表格式、哈希检查、冻结、历史追溯、基线导出、编辑提醒和 CI 模板不变，已有登记表不用修改。
+
+### 移除
+
+- **不兼容**：`registry_check.py` 的 `relations` 命令（工具版本 2.0），以及 `depends_on`、`refines`、`verifies`、`layer`、`layers` 字段的说明和检查。登记表中保留这些字段不影响其他命令。
+- 推荐类型目标、事实、交付、结论。类型由项目在 `types` 中声明。
+- 三份参考文件：登记表规范、类型指南、采用与集成。
+- “模块文档只写本模块，跨模块内容放进联合文档”的写作要求。
+
+## [0.11.0] - 2026-12-24
+
+### 移除
+
+- **不兼容**：删除 `engineering-principles` 及其评测用例，不再提供 `/emb-repo:engineering-principles`。
+- 会话开始和子 Agent 启动时不再注入工程原则，配置项 `inject_principles` 随之删除。受控文件 hash 提醒不变。
+
+### 变更
+
+- `artifact-conventions`：删除对 `engineering-principles` 的引用。
+
 ## [0.10.1] - 2026-12-24
 
 ### 修复

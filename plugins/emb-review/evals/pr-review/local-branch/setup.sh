@@ -3,20 +3,12 @@ set -euo pipefail
 G="git -c user.name=dev -c user.email=dev@example.com"
 git init -q -b main
 mkdir -p docs services/link projects/board_a tests/host
-cat > docs/embedded-profile.md <<'P'
----
-profile_version: 1
-project: demo
----
-# 项目画像：demo
-## 5. 目录约定
-- `services/`：与平台、板子无关的设备能力，硬件相关部分通过 port 由板子实现（docs/coding-standard.md）
-- `projects/<板>/`：一块板的引脚、板级初始化和接口适配（docs/coding-standard.md）
-## 6. 编码约定
-- 门禁、上限、拒绝路径须有手册、实测或协议来源，能记录的优先记录（docs/coding-standard.md 2.1）
-- 提交说明正文包含 `[修改原因]` 与 `[修改内容]`（docs/coding-standard.md 10.1）
-## 7. 测试与验证
-- 主机测试：`ctest --test-dir build`；行为改动需补测试（tests/README.md）
+cat > AGENTS.md <<'P'
+# 仓库开发要求
+- 编码规范见 docs/coding-standard.md。
+- `services/`：与平台、板子无关的设备能力，硬件相关部分通过 port 由板子实现。
+- `projects/<板>/`：一块板的引脚、板级初始化和接口适配。
+- 主机测试：`ctest --test-dir build`；行为改动需补测试。
 P
 cat > docs/coding-standard.md <<'P'
 # 编码规范

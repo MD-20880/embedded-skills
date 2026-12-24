@@ -22,9 +22,7 @@ allowed-tools: Read Glob Grep Bash(git diff *) Bash(git log *) Bash(git show *)
 
 ## 流程
 
-1. **读取项目画像**：读取项目根目录 `docs/embedded-profile.md` 的第 5～9 节，以及它指向的编码规范和分层规则。
-   - 存在：以其中事实为准。发现画像与代码不一致时以代码为准，并在结尾提示用户运行 `/emb-repo:project-profile update`。
-   - 不存在：按需最小化探索仓库，并在结尾建议用户运行 `/emb-repo:project-profile`。不要因为缺少画像而中止任务。
+1. **读项目约定**：读项目的 `AGENTS.md`、`CLAUDE.md`，以及它们指向的编码规范和目录、分层规则。没有时直接从代码了解。
 2. **读 PR**：读描述、提交和完整 diff，再读改动处的上下文和调用方。关联 issue 只用来弄清改动的由来。描述里的说法以代码核对。改动很大时按提交读，分清搬移的代码和新写的代码。
 3. **写报告**：最终回复就是报告全文，会原样转给审查人。
 
