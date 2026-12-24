@@ -28,7 +28,10 @@ allowed-tools: Read Glob Grep Bash(adrs *)
 | 链接 | `adrs link <源> "Amends" <目标>` |
 | 检查 | `adrs doctor` |
 
-章节标题 `## Status`、`## Context`、`## Decision`、`## Consequences` 保留英文。`## Status` 改成中文后，`adrs status` 提示成功，但文件中的状态不变（adrs 0.15.0 实测）。
+## 注意事项
+
+- 章节标题 `## Status`、`## Context`、`## Decision`、`## Consequences` 保留英文。
+- `## Status` 改成中文后，`adrs status` 提示成功，但文件中的状态不变（adrs 0.15.0 实测）。
 
 ## 引用标准
 
