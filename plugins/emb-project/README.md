@@ -32,10 +32,6 @@
 | 把阶段拆成执行 issue、派给 agent 后验收交付 | `emb-project:agent-tasks`；执行 issue 的类型、证据等级与关闭沿用 issue-tracking |
 | 技术方案的取舍与决策记录 | `emb-design:adr-write`；对应的“问题”issue 以 ADR 作为答案，问题 issue 的“决策记录”链接 ADR |
 
-## 依赖的项目画像章节
-
-agent-tasks 读取 2 硬件清单、4 构建与烧录、5 目录约定、7 测试与验证、8 文档约定；issue-tracking 不读取画像。画像规范见 [profile-spec](../emb-repo/skills/project-profile/references/profile-spec.md)；项目中尚无画像时，先运行 `/emb-repo:project-profile`。
-
 ## 安装
 
 ```text

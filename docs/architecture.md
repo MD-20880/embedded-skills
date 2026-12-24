@@ -9,7 +9,7 @@
 **边界**：
 
 - skill 写的是**方法**：流程、检查清单、判断标准、模板、辅助脚本。
-- skill 不写某个具体项目的事实（板子、引脚、命令）。这些事实属于各项目自己，记录在项目画像中。
+- skill 不写某个具体项目的事实（板子、引脚、命令）。这些事实属于各项目自己，从项目自己的文档和代码中读取。
 - 本仓库不包含固件代码，也不负责构建或烧录任何设备。
 
 ## 2. 总体结构
@@ -17,10 +17,10 @@
 ```text
 embedded-skills（本仓库 = 插件市场）
 └── marketplace.json
-    ├── emb-repo ─────── project-profile …   基础插件：项目画像
+    ├── emb-repo ─────── artifact-conventions …
     ├── emb-design   ┐
     ├── emb-drivers  │
-    ├── emb-bringup  ├── 均依赖 emb-repo；需要项目事实时先读项目画像
+    ├── emb-bringup  ├── 各插件独立安装
     ├── emb-review   │
     ├── emb-docs     │
     └── emb-project  ┘
@@ -28,8 +28,7 @@ embedded-skills（本仓库 = 插件市场）
             │ /plugin install
             ▼
 某个嵌入式项目仓库
-├── docs/embedded-profile.md   ← /emb-repo:project-profile 生成和维护；其他 skill 只读
-└── 源码、构建配置、文档 …     ← 画像中每条事实都指向这里的来源
+└── 源码、构建配置、文档 …     ← 项目事实的来源；skill 直接读取
 ```
 
 ## 3. 组成部分
@@ -41,7 +40,6 @@ embedded-skills（本仓库 = 插件市场）
 | skill | `plugins/<插件>/skills/<skill>/` | `SKILL.md`（流程与规则）+ `references/`（按需加载的细节）+ `scripts/`（确定性的辅助脚本）+ `assets/`（复制到项目中使用的模板、表单） |
 | 插件 hook | `plugins/<插件>/hooks/hooks.json` | 在编辑文件后等事件上自动执行的只读脚本；目前仅 `emb-repo` 使用：受控文件 hash 提醒（见 4.8） |
 | 评测用例 | `plugins/<插件>/evals/<skill>/<用例>/` | `claude plugin eval` 用例，验证 skill 能否被正确触发、产出是否达标 |
-| 项目画像 | 使用方项目的 `docs/embedded-profile.md` | 项目事实的唯一汇总，所有 skill 共享 |
 | 模板与工具 | `templates/`、`tools/` | 新建 skill 的骨架、仓库规范检查 |
 | 仓库专用 skill | `.claude/skills/new-skill/` | 只在本仓库生效，引导通过对话沉淀新 skill |
 | CI | `.github/workflows/` | PR 自动检查；评测手动触发 |
@@ -61,17 +59,10 @@ embedded-skills（本仓库 = 插件市场）
 - **命名前缀 `emb-`**：插件名是全局命名空间，加前缀可以避免与用户安装的其他插件（如通用的 `docs`、`review`）冲突。
 - **新增领域的门槛**：现有插件都放不下，且预计会有 3 个以上 skill 时，才新建插件。
 
-### 4.3 项目画像：方法与事实分离
+### 4.3 方法与项目事实分离
 
-- **决策**：项目事实统一写进使用方项目的 `docs/embedded-profile.md`，由 `emb-repo:project-profile` 生成和维护；其他 skill 只读。
-- **理由**：
-  - skill 保持通用，可以跨项目复用；
-  - 不必每个 skill 每次重新探索仓库，结果更稳定，也更省上下文；
-  - 每条事实都带来源，可以复核；无法确定的内容显式列为“待确认”，避免模型猜测型号、容量这类关键数值。
-- **为什么放在 `docs/` 而不是 `.claude/`**：`.claude/` 是 Claude Code 的受保护目录，写入总需人工确认，自动化和评测场景中会被直接拒绝；而且画像本身也是一份适合新成员阅读的项目速览。
-- **降级策略**：画像不存在时，skill 仍然完成任务（按需最小化探索仓库），并在结尾建议建立画像。
-- **规范位置**：[profile-spec.md](../plugins/emb-repo/skills/project-profile/references/profile-spec.md) 是唯一权威定义。
-- **依赖声明**：其他 6 个插件在 `marketplace.json` 的插件条目中声明依赖 `emb-repo`，安装任一领域插件时自动装上画像能力。依赖**不写在 `plugin.json`**：`claude plugin eval` 按路径评测时只加载被测插件，`plugin.json` 中声明的依赖无法满足，会导致被测插件整个不被加载（已实测）；写在市场条目中则只在通过市场安装时生效。**【lint】**
+- **决策**：skill 不缓存项目事实，需要时读取项目自己的文档和代码。
+- **理由**：另存一份汇总会与来源不一致，并且需要单独维护。
 
 ### 4.4 渐进式披露
 
@@ -103,7 +94,7 @@ embedded-skills（本仓库 = 插件市场）
 - **决策**：只在需要于普通任务中途可靠发生、且能由脚本确定性判断的场景使用插件 hook。目前的用法只有 `emb-repo` 的 `PostToolUse`（Edit / Write）：改动启用了 hash 校验的受控文件后，提示更新 hash 或撤销对冻结文件的修改。
 - **何时用 hook 而不是 skill**：需要在**普通任务中途**可靠发生的动作（例如“改完受控文件要更新 hash”）不能指望 skill 被触发——实测未加 hook 时这类评测为 0/3；能由脚本确定性判断的场景，用 hook 注入一句具体提示，加上之后为 3/3。
 - **约束**：
-  - **影响面大**：所有领域插件都依赖 `emb-repo`，所以 `emb-repo` 的 hook 会到达每一位使用者。因此 hook 必须提供 `userConfig` 开关，并在插件 README 中写明如何关闭。
+  - **影响面大**：hook 会到达每一位安装该插件的使用者，因此 hook 必须提供 `userConfig` 开关，并在插件 README 中写明如何关闭。
   - **只读、无副作用**：hook 只能读取插件自身文件并输出上下文，不审批、不拦截、不写仓库、不访问网络。
   - **控制体积**：注入内容按次计费，只注入一句具体提示（Claude Code 对单次 hook 输出的硬上限是 10,000 字符）。
   - **跨平台**：hook 统一经 `hooks/run-python.sh` 启动，按 `python3`、`python`、`py -3` 的顺序找到能运行的 Python 3（Windows 上常见只有后两者，`python3` 可能只是应用商店的占位程序）；脚本按 UTF-8 读 stdin、写 stdout，不依赖本地编码。CI 同时在 Windows 上运行各 skill 的确定性自检。
@@ -113,9 +104,8 @@ embedded-skills（本仓库 = 插件市场）
 
 1. 用户在项目中说“帮我给 BMI270 写 I2C 驱动”。
 2. Claude 根据描述选用 `emb-drivers:driver-from-datasheet`。
-3. skill 第一步读取 `docs/embedded-profile.md` 的第 2、3、5、6 节，得到 MCU、HAL、驱动目录约定和编码约定。
-4. skill 按自己的流程读取芯片手册，产出驱动；遇到画像中“待确认”的内容，先向用户确认。
-5. 如果发现画像与代码不一致，以代码为准完成任务，并提示用户运行 `/emb-repo:project-profile update`。
+3. skill 从项目的文档和代码中得到 MCU、HAL、驱动目录约定和编码约定。
+4. skill 按自己的流程读取芯片手册，产出驱动；没有依据的数值先向用户确认。
 
 ## 6. 演进方向
 

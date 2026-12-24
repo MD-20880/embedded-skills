@@ -25,28 +25,22 @@ cat > hardware/demo-board/rev-a.net <<'XML'
   </nets>
 </export>
 XML
-cat > docs/embedded-profile.md <<'MD'
----
-profile_version: 1
-project: demo-board
-updated: 2026-10-30
----
+cat > docs/README.md <<'MD'
+# demo-board 项目说明
 
-# 项目画像：demo-board
-
-## 2. 硬件清单
+## 硬件清单
 - 板卡：demo-board，硬件 rev-a；本次整理 U1，U2 是独立 MCU（用户确认）。
 - 输入：hardware/demo-board/rev-a.net；没有原理图原件或芯片手册。
 
-## 5. 目录约定
+## 目录约定
 - 硬件导出文件在 hardware/demo-board/；派生引脚资料放 docs/hardware/demo-board/rev-a/。
 
-## 8. 文档约定
+## 文档约定
 - 使用中文；保留原始网络名和器件位号；该项目尚未启用工程文件登记表。
 
-## 9. 已知约束与坑
+## 已知约束与坑
 - 无实物验证记录。
 
-## 10. 待确认
+## 待确认
 - MCU 复用选择、传感器复位极性与 IRQ 触发方式没有数据手册依据。
 MD

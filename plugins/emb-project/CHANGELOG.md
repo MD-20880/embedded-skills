@@ -2,6 +2,13 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.4.1] - 2026-12-24
+
+### 变更
+
+- `agent-tasks`：不再读取项目画像，改为读取项目自己的文档和代码。
+- 不再依赖 `emb-repo`。
+
 ## [0.4.0] - 2026-12-24
 
 ### 变更

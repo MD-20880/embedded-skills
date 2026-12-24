@@ -64,4 +64,3 @@ claude plugin install emb-repo@embedded-skills
 
 - 提交信息格式：`<插件或范围>: <做了什么>`，例如 `emb-drivers: add driver-port skill`、`tools: check eval placeholders`。
 - 一个 PR 聚焦一件事；跨插件的规范调整与单个 skill 的改动分开提交。
-- 修改 [项目画像规范](plugins/emb-repo/skills/project-profile/references/profile-spec.md) 属于跨插件变更，须在 PR 描述中说明对各插件 skill 的影响。

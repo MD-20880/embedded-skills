@@ -24,10 +24,6 @@
 
 `adr-write` 使用 [adrs](https://github.com/joshrotenberg/adrs) 命令行工具（`cargo install adrs` 或 `brew install adrs`）。没有安装时按同样的格式手写。
 
-## 依赖的项目画像章节
-
-1 项目概述、2 硬件清单、3 软件栈、8 文档约定、9 已知约束与坑。画像规范见 [profile-spec](../emb-repo/skills/project-profile/references/profile-spec.md)；项目中尚无画像时，先运行 `/emb-repo:project-profile`。
-
 ## 安装
 
 ```text

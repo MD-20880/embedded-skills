@@ -22,28 +22,22 @@ cat > docs/hardware/demo-board/rev-a/U1-pin-map.md <<'MD'
 人工备注：板上可能存在飞线，未核实。
 <!-- manual-notes:end -->
 MD
-cat > docs/embedded-profile.md <<'MD'
----
-profile_version: 1
-project: demo-board
-updated: 2026-10-30
----
+cat > docs/README.md <<'MD'
+# demo-board 项目说明
 
-# 项目画像：demo-board
-
-## 2. 硬件清单
+## 硬件清单
 - demo-board rev-a，目标 U1；网表 hardware/demo-board/rev-a.net。
 - 派生资料：docs/hardware/demo-board/rev-a/U1-pin-map.md。
 
-## 5. 目录约定
+## 目录约定
 - 网表在 hardware/demo-board/；派生资料在 docs/hardware/demo-board/rev-a/。
 
-## 8. 文档约定
+## 文档约定
 - 本任务只核查，不写文件。
 
-## 9. 已知约束与坑
+## 已知约束与坑
 - 无实物验证记录。
 
-## 10. 待确认
+## 待确认
 - 是否需要重新导出网表由维护者决定。
 MD
