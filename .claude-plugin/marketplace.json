@@ -12,12 +12,6 @@
       "category": "embedded"
     },
     {
-      "name": "emb-review",
-      "source": "./plugins/emb-review",
-      "description": "嵌入式代码审查：中断与并发、内存与栈、时序、可移植性等专项审查。Embedded code review: ISR/concurrency, memory/stack, timing, portability.",
-      "category": "embedded"
-    },
-    {
       "name": "emb-docs",
       "source": "./plugins/emb-docs",
       "description": "工程文档的编写、改写与审查。Write, rewrite, and review engineering documentation.",
@@ -38,6 +32,7 @@
   ],
   "renames": {
     "emb-drivers": null,
-    "emb-bringup": null
+    "emb-bringup": null,
+    "emb-review": null
   }
 }

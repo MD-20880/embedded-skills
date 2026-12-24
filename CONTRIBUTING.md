@@ -35,7 +35,7 @@ claude plugin install emb-repo@embedded-skills
 2. **生成骨架**：
 
    ```bash
-   python3 tools/new_skill.py <插件> <skill名>      # 例：python3 tools/new_skill.py emb-review pr-review
+   python3 tools/new_skill.py <插件> <skill名>      # 例：python3 tools/new_skill.py emb-project status-report
    ```
 
    生成 `skills/<skill>/`、`evals/<skill>/{basic,no-trigger}/`，并把插件 README 中该 skill 的状态改为 🚧 开发中。
