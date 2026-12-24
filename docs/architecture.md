@@ -17,7 +17,7 @@
 ```text
 embedded-skills（本仓库 = 插件市场）
 └── marketplace.json
-    ├── emb-repo ─────── project-profile、engineering-principles …   基础插件：项目画像 + 默认工程原则（hook 注入，可关闭）
+    ├── emb-repo ─────── project-profile …   基础插件：项目画像
     ├── emb-design   ┐
     ├── emb-drivers  │
     ├── emb-bringup  ├── 均依赖 emb-repo；需要项目事实时先读项目画像
@@ -39,7 +39,7 @@ embedded-skills（本仓库 = 插件市场）
 | 市场目录 | `.claude-plugin/marketplace.json` | 登记所有插件及其路径，用户通过它添加市场、安装插件 |
 | 插件 | `plugins/emb-<领域>/` | 一个工作领域一个插件，可独立安装、独立版本 |
 | skill | `plugins/<插件>/skills/<skill>/` | `SKILL.md`（流程与规则）+ `references/`（按需加载的细节）+ `scripts/`（确定性的辅助脚本）+ `assets/`（复制到项目中使用的模板、表单） |
-| 插件 hook | `plugins/<插件>/hooks/hooks.json` | 在会话或子 Agent 启动、编辑文件后等事件上自动执行的只读脚本；目前仅 `emb-repo` 使用：注入默认工程原则、受控文件 hash 提醒（见 4.8） |
+| 插件 hook | `plugins/<插件>/hooks/hooks.json` | 在编辑文件后等事件上自动执行的只读脚本；目前仅 `emb-repo` 使用：受控文件 hash 提醒（见 4.8） |
 | 评测用例 | `plugins/<插件>/evals/<skill>/<用例>/` | `claude plugin eval` 用例，验证 skill 能否被正确触发、产出是否达标 |
 | 项目画像 | 使用方项目的 `docs/embedded-profile.md` | 项目事实的唯一汇总，所有 skill 共享 |
 | 模板与工具 | `templates/`、`tools/` | 新建 skill 的骨架、仓库规范检查 |
@@ -100,16 +100,14 @@ embedded-skills（本仓库 = 插件市场）
 
 ### 4.8 插件 hook：克制使用，必须可关闭
 
-- **决策**：只在“每个会话都应具备的少量默认知识”这类场景使用插件 hook。目前的用法都在 `emb-repo`：在 `SessionStart` 注入轻量工程原则、在 `SubagentStart` 注入一行精简版；在 `PostToolUse`（Edit / Write）后，若改的是启用了 hash 校验的受控文件，提示更新 hash 或撤销对冻结文件的修改。
+- **决策**：只在需要于普通任务中途可靠发生、且能由脚本确定性判断的场景使用插件 hook。目前的用法只有 `emb-repo` 的 `PostToolUse`（Edit / Write）：改动启用了 hash 校验的受控文件后，提示更新 hash 或撤销对冻结文件的修改。
 - **何时用 hook 而不是 skill**：需要在**普通任务中途**可靠发生的动作（例如“改完受控文件要更新 hash”）不能指望 skill 被触发——实测未加 hook 时这类评测为 0/3；能由脚本确定性判断的场景，用 hook 注入一句具体提示，加上之后为 3/3。
-- **理由**：skill 只有在被触发时才生效，而工程原则（区分假设与承诺、实现与验证等）需要在普通任务中默认体现；hook 是让它“默认在场”的唯一机制。
 - **约束**：
   - **影响面大**：所有领域插件都依赖 `emb-repo`，所以 `emb-repo` 的 hook 会到达每一位使用者。因此 hook 必须提供 `userConfig` 开关，并在插件 README 中写明如何关闭。
   - **只读、无副作用**：hook 只能读取插件自身文件并输出上下文，不审批、不拦截、不写仓库、不访问网络。
-  - **控制体积**：注入内容常驻上下文，按每个会话、每个子 Agent 计费。会话级注入控制在数千字符以内，子 Agent 只注入一行；自检脚本检查上限（Claude Code 对单次 hook 输出的硬上限是 10,000 字符）。
-  - **单一来源**：注入文本与 skill 引用同一份文件，不维护两份。
+  - **控制体积**：注入内容按次计费，只注入一句具体提示（Claude Code 对单次 hook 输出的硬上限是 10,000 字符）。
   - **跨平台**：hook 统一经 `hooks/run-python.sh` 启动，按 `python3`、`python`、`py -3` 的顺序找到能运行的 Python 3（Windows 上常见只有后两者，`python3` 可能只是应用商店的占位程序）；脚本按 UTF-8 读 stdin、写 stdout，不依赖本地编码。CI 同时在 Windows 上运行各 skill 的确定性自检。
-  - **评测含义**：评测时被测插件的 hook 会生效，所以 `emb-repo` 的评测都在“已注入原则”的状态下运行；其他插件的评测只加载自身，不包含这些原则。
+  - **评测含义**：评测时被测插件的 hook 会生效；其他插件的评测只加载自身。
 
 ## 5. 一次典型使用的数据流
 

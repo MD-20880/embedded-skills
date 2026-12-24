@@ -65,11 +65,10 @@ allowed-tools: Read Glob Grep Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/registry_
 
 ### 5. 与其他 Skills 配合，保持轻量
 
-1. `/emb-repo:engineering-principles` 说明工程认知；本 Skill 说明受管理文件的身份、类型、登记和生命周期，互不代替。
-2. 创建具体 ADR 用 `/emb-design:adr-write`；处理 Issue 用 `/emb-project:issue-tracking`；协议、测试、索引编写交给项目已安装的对应专业能力。其他 Skill 创建受管理文件时可引用本约定，同时登记。
-3. 新建或修订设计文档时，内容归属按 `/emb-repo:engineering-principles` 的文档边界判断：模块文档只写本模块，跨模块的合计、优先级和取舍放进联合文档并单独登记。条目之间有真实的依赖、细化、验证、取代关系时，按 [registry-format.md 第 7 节](references/registry-format.md#7-条目之间的关系可选) 写进登记表，用只读的 `relations` 检查；改动一份文件前可用 `relations --of <id>` 查看哪些条目指向它。不编造关系。
-4. 对普通源码、构建脚本、临时日志、草图、临时笔记或未声明纳管的文件，不要求登记，也不要求使用某种模板。
-5. 答复顺序：**是否纳管（依据）→ 登记位置/需同步的字段 → 尚需确认的状态或范围 → 必要的下一步**；普通任务只给出最简判断，不输出冗长流程报告。
+1. 创建具体 ADR 用 `/emb-design:adr-write`；处理 Issue 用 `/emb-project:issue-tracking`；协议、测试、索引编写交给项目已安装的对应专业能力。其他 Skill 创建受管理文件时可引用本约定，同时登记。
+2. 新建或修订设计文档时，模块文档只写本模块，跨模块的合计、优先级和取舍放进联合文档并单独登记。条目之间有真实的依赖、细化、验证、取代关系时，按 [registry-format.md 第 7 节](references/registry-format.md#7-条目之间的关系可选) 写进登记表，用只读的 `relations` 检查；改动一份文件前可用 `relations --of <id>` 查看哪些条目指向它。不编造关系。
+3. 对普通源码、构建脚本、临时日志、草图、临时笔记或未声明纳管的文件，不要求登记，也不要求使用某种模板。
+4. 答复顺序：**是否纳管（依据）→ 登记位置/需同步的字段 → 尚需确认的状态或范围 → 必要的下一步**；普通任务只给出最简判断，不输出冗长流程报告。
 
 ## 自检
 

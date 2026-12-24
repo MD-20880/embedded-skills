@@ -1,8 +1,8 @@
 {
   "name": "emb-repo",
   "displayName": "Embedded Repo",
-  "version": "0.10.1",
-  "description": "嵌入式项目基础：工程默认原则、受管理文件登记约定、项目画像和仓库管理。Embedded foundations: principles, engineering artifact registry conventions, project profile, repo management.",
+  "version": "0.11.0",
+  "description": "嵌入式项目基础：受管理文件登记约定、项目画像和仓库管理。Embedded foundations: engineering artifact registry conventions, project profile, repo management.",
   "author": {
     "name": "MD-20880"
   },
@@ -14,7 +14,6 @@
     "cmake",
     "release",
     "documentation",
-    "engineering-principles",
     "knowledge",
     "adr",
     "artifacts",
@@ -22,12 +21,6 @@
     "mcu-pin-map"
   ],
   "userConfig": {
-    "inject_principles": {
-      "type": "boolean",
-      "title": "自动注入工程原则 / Inject engineering principles",
-      "description": "开启时，在会话开始注入轻量工程原则，在子 Agent 启动时注入一行精简版；关闭后只能通过 /emb-repo:engineering-principles 手动使用。On: inject short principles at session start and a one-line digest for subagents.",
-      "default": true
-    },
     "integrity_reminders": {
       "type": "boolean",
       "title": "受控文件 hash 提醒 / Registry hash reminders",

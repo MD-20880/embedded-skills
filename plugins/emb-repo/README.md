@@ -1,6 +1,6 @@
 # emb-repo · 项目 Repo 管理
 
-维护嵌入式仓库的“地基”：项目画像、通用工程默认原则、受管理文件约定、目录与构建、文档索引和版本发布。
+维护嵌入式仓库的“地基”：项目画像、受管理文件约定、目录与构建、文档索引和版本发布。
 
 ## 适用场景
 
@@ -14,7 +14,6 @@
 | Skill | 调用方式 | 状态 | 作用 |
 | --- | --- | --- | --- |
 | [project-profile](skills/project-profile/SKILL.md) | `/emb-repo:project-profile` | ✅ 已发布 | 建立 / 更新 / 核查项目画像 `docs/embedded-profile.md`，供所有 skills 共用 |
-| [engineering-principles](skills/engineering-principles/SKILL.md) | `/emb-repo:engineering-principles` | ✅ 已发布 | 提供工程知识、假设与承诺、契约一致性、证据与交接原则；SessionStart/SubagentStart 注入精简原则 |
 | [artifact-conventions](skills/artifact-conventions/SKILL.md) | `/emb-repo:artifact-conventions` | ✅ 已发布 | 定义受管理工程文件类型、项目 YAML 索引、身份与生命周期；普通文件保持轻量 |
 | repo-layout | `/emb-repo:repo-layout` | 📝 规划中 | 梳理或执行目录与构建约定：新增板、硬件版本、程序时的落位与改动清单 |
 | docs-index-sync | `/emb-repo:docs-index-sync` | 📝 规划中 | 检查并同步 README、文档索引与实际目录 |
@@ -31,26 +30,22 @@
 
 脚本仅使用 Python 标准库；在 Git 工作树捕获来源时调用 Git 查询 LFS 属性。每个输入固定记录摘要模式，后续校验不依赖 Git 是否可用。元数据采用 JSON 对象形式的 YAML frontmatter，不需要新增解析依赖。模板、字段和使用流程见 [mcu-pin-map](skills/mcu-pin-map/SKILL.md)。不修改项目画像、不新增 hook；通过 project-profile 的现有更新流程加入资料链接后，再在项目规则或消费者工作流中接入“使用前检查来源”。
 
-## 默认原则自动加载
+## 受控文件 hash 提醒
 
-插件启用时，`hooks/hooks.json` 注册三个只读 hook：
+插件启用时，`hooks/hooks.json` 注册一个只读 hook：
 
 | 时机 | 注入内容 | 大约体积 | 开关 |
 | --- | --- | --- | --- |
-| 会话开始（`SessionStart`） | 完整的 [轻量工程原则](skills/engineering-principles/references/core-principles.md)（8 条） | 约 2K 字符 | `inject_principles` |
-| 子 Agent 启动（`SubagentStart`） | 一行精简版：8 条原则的标题 | 约 200 字符 | `inject_principles` |
 | 编辑文件后（`PostToolUse`，Edit / Write） | 仅当改的是**启用了 hash 校验的受控文件**时：提示更新 hash，或提示该文件已冻结、应撤销 | 约 200 字符，其余情况不输出 | `integrity_reminders` |
 
-hook 只读取插件自身文件和项目登记表，不审批、不拦截、不写入仓库、不访问网络。编辑提醒在编辑完成后才送达，所以它不能阻止编辑，只能让 Claude 立即补上 hash 或撤销；最终由项目 CI 把关。需要完整说明时，调用 `/emb-repo:engineering-principles`；普通编码任务不会因此被要求写管理报告。
+hook 只读取插件自身文件和项目登记表，不审批、不拦截、不写入仓库、不访问网络。编辑提醒在编辑完成后才送达，所以它不能阻止编辑，只能让 Claude 立即补上 hash 或撤销；最终由项目 CI 把关。
 
 ### 关闭自动注入
 
 所有领域插件都依赖 `emb-repo`，所以安装任何一个插件都会带上这些 hook。不需要时可以关闭：
 
-- 在 Claude Code 中打开 `/config`，找到 `emb-repo` 的“自动注入工程原则 / Inject engineering principles”或“受控文件 hash 提醒 / Registry hash reminders”，设为关闭；或
-- 在终端执行：`echo '{"inject_principles":"false"}' | claude plugin configure emb-repo@embedded-skills --values-stdin`（hash 提醒对应 `integrity_reminders`）
-
-关闭原则注入后不再注入原则内容，`project-profile` 等 skill 不受影响，`/emb-repo:engineering-principles` 仍可手动调用。
+- 在 Claude Code 中打开 `/config`，找到 `emb-repo` 的“受控文件 hash 提醒 / Registry hash reminders”，设为关闭；或
+- 在终端执行：`echo '{"integrity_reminders":"false"}' | claude plugin configure emb-repo@embedded-skills --values-stdin`
 
 ### 运行要求
 
@@ -58,7 +53,7 @@ hook 只读取插件自身文件和项目登记表，不审批、不拦截、不
 - **Windows 需要 Git for Windows**：Claude Code 在 Windows 上通过 Git Bash 运行 hook 命令（Bash 工具同样需要它）。没有 Git Bash 时 hook 无法启动，会显示 hook 错误；不影响 skill 的手动调用。
 - hook 读写一律按 UTF-8 处理，不受 Windows 中文系统本地编码（cp936 / GBK）影响；项目路径含中文也可以。
 
-修改原则或 hook 后，运行 `python3 skills/engineering-principles/scripts/selfcheck.py` 检查两种输出、开关和体积上限（仓库 lint 也会自动运行它）。
+修改 hook 后，运行 `python3 skills/artifact-conventions/scripts/selfcheck.py` 自检（仓库 lint 也会自动运行它）。
 
 ## 受管理工程文件（Artifact Conventions）
 

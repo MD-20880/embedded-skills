@@ -62,7 +62,7 @@
     {
       "name": "emb-repo",
       "source": "./plugins/emb-repo",
-      "description": "嵌入式项目基础：工程默认原则、项目画像、文档/构建目录和版本管理。Embedded project foundations: default engineering principles, project profile and repository management.",
+      "description": "嵌入式项目基础：项目画像、文档/构建目录和版本管理。Embedded project foundations: project profile and repository management.",
       "category": "embedded"
     }
   ]

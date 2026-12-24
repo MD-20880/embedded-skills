@@ -50,7 +50,6 @@ jobs:
       - name: 自检明细（确认 Windows 上各用例实际运行，而非 NOTE 跳过）
         run: |
           python plugins/emb-repo/skills/artifact-conventions/scripts/selfcheck.py
-          python plugins/emb-repo/skills/engineering-principles/scripts/selfcheck.py
       - name: 扫描脚本自测
         run: |
           python -I plugins/emb-repo/skills/project-profile/scripts/scan_repo.py . > /dev/null

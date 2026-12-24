@@ -2,6 +2,17 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.11.0] - 2026-12-24
+
+### 移除
+
+- **不兼容**：删除 `engineering-principles` 及其评测用例，不再提供 `/emb-repo:engineering-principles`。
+- 会话开始和子 Agent 启动时不再注入工程原则，配置项 `inject_principles` 随之删除。受控文件 hash 提醒不变。
+
+### 变更
+
+- `artifact-conventions`：删除对 `engineering-principles` 的引用。
+
 ## [0.10.1] - 2026-12-24
 
 ### 修复

@@ -21,7 +21,6 @@
 | 验证/Bringup 专业 Skills | 验证计划与证据记录类型、scope、引用入口 | 真实测量、判据及是否通过 |
 | `emb-repo:project-profile` | 从画像第 5/8 节理解目录和文档约定 | 画像的生成/维护 |
 | `emb-repo:docs-index-sync`（规划中） | 与受管理登记表互相链接 | 普通 README/目录导航 |
-| `emb-repo:engineering-principles` | 与工程事实、承诺与证据分离的原则一致 | 一般性的架构和工程管理素养 |
 
 ## 常见增量场景
 
@@ -54,7 +53,3 @@
 - CI 失败提示“已冻结” → 不要修改归档或已被取代的文件，新建修订并用 `supersedes` 取代。
 - 追溯某份文件的变化 → `python3 tools/registry_check.py history <id>`；阶段发布打标签时 → `python3 tools/registry_check.py baseline --ref <标签> --markdown`，把输出存入发布记录。见 [registry-format.md 第 6.3 节](registry-format.md#63-追溯与基线导出)。
 - 改一份受控文件前想知道会影响谁 → `python3 tools/registry_check.py relations --of <id>`；登记了关系字段的项目，评审时可运行 `relations` 查悬空引用和分层提醒（见 registry-format.md 第 7 节）。
-
-## 原则传播
-
-`engineering-principles` 的会话级提醒只需提示“创建工程文件时检查项目受管理类型并在需要时引用 artifact-conventions”。其他具体文件技能在生成受管理类型时可按需阅读本约定。仅靠 Skill 描述无法保证所有外部 Agent/平台每次都自动触发；需依赖已启用的插件上下文和专业 Skill 的显式集成来提高覆盖，不宣称零遗漏。
