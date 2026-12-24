@@ -4,14 +4,14 @@
 
 ## [0.11.0] - 2026-12-24
 
-### 变更
-
-- `engineering-principles` 精简为六条原则和六条规则，全部写在 `SKILL.md`。不再读取项目画像。
-- 会话开始和子 Agent 启动时都注入 `SKILL.md` 正文。原来会话注入 `core-principles.md`，子 Agent 只注入一行标题。
-
 ### 移除
 
-- 四份参考文件：核心原则、知识类型与 ADR 判断、冲突与交接、文档边界。其中的边界判断保留为规则。
+- **不兼容**：删除 `engineering-principles` 及其评测用例，不再提供 `/emb-repo:engineering-principles`。
+- 会话开始和子 Agent 启动时不再注入工程原则，配置项 `inject_principles` 随之删除。受控文件 hash 提醒不变。
+
+### 变更
+
+- `artifact-conventions`：删除对 `engineering-principles` 的引用。
 
 ## [0.10.1] - 2026-12-24
 
