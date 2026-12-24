@@ -5,7 +5,7 @@ mkdir -p hardware/demo-board docs
 cat > hardware/demo-board/rev-a.net <<'XML'
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
-  <design><source>demo-board.kicad_sch</source><date>fixture</date><tool>synthetic-netlist-export</tool></design>
+  <design><source>demo-board.kicad_sch</source><date>2026-10-30T10:00:00</date><tool>synthetic-netlist-export</tool></design>
   <components>
     <comp ref="U1"><value>DEMO_MCU_A</value><footprint>DEMO_QFP</footprint></comp>
     <comp ref="U2"><value>DEMO_MCU_B</value><footprint>DEMO_QFP</footprint></comp>
