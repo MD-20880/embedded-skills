@@ -4,7 +4,7 @@ allowed_tools: [Read, Glob, Grep, Skill]
 tags: [agent-tasks, positive]
 ---
 
-Codex 交了一个实板测试的 PR，对应执行 issue #131「[板间链路] 实板测底板麦克风上行丢帧率」，完成定义是：A2 底板 V2.5 + A1 V1.5 连续 10 分钟丢帧率 < 0.1%（L2），交一页记录。
+Codex 交了一个实板测试的 PR，对应执行 issue #131「[板间链路] 实板测底板麦克风上行丢帧率」，完成定义是：A2 底板 V2.5 + A1 V1.5 连续 10 分钟丢帧率 < 0.1%（L2），结论和数据写在 issue 中。
 
 PR 内容：
 - 新增 records/2026-10-27-mic-uplink/ 目录，里面有 RECORD.md（6 页）、raw/ 下 38 个原始串口日志（共 41 MB）、mic_uplink_test.zip（里面是这次用的测试镜像源码和主机脚本）。

@@ -2,6 +2,22 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.5.0] - 2026-12-24
+
+### 变更
+
+- **不兼容**：`agent-tasks` 精简为编写、执行受阻和验收三部分规则，全部写在 `SKILL.md`。
+- 实板测试的结论和关键数据写在 issue 中，不再每次提交一篇记录。
+- 执行 issue 模板移到 `assets/execution-issue.md`。
+
+### 新增
+
+- `agent-tasks`：现有 issue 能直接执行时不另建；停止前先重试；受阻时写明步骤、尝试和所需条件；证据不足时不下结论。
+
+### 移除
+
+- `agent-tasks`：三层结构、角色分工、标签和状态流转、约 1500 行的规模上限、实板记录模板和 `references/method.md`。这些由各项目自己的流程文档规定。
+
 ## [0.4.1] - 2026-12-24
 
 ### 变更

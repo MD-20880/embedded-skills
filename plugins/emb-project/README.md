@@ -9,14 +9,14 @@
 - 做 open issue 清单、验证矩阵、项目总览
 - EVT / DVT / PVT / MP 阶段评审：能不能进入下一阶段
 - 为项目建立 issue 模板、标签和管理规范
-- 把阶段目标拆给 AI agent 或同事执行，验收他们交付的 PR 和实板记录
+- 把阶段目标拆给 AI agent 或同事执行，验收他们交回的 PR 和实板测试结果
 
 ## Skills
 
 | Skill | 调用方式 | 状态 | 作用 |
 | --- | --- | --- | --- |
 | [issue-tracking](skills/issue-tracking/SKILL.md) | `/emb-project:issue-tracking` | ✅ 已发布 | 四类 issue（问题、验证、缺陷、任务）的写法与关闭方式，证据等级 L0–L4，总览与阶段门禁检查 |
-| [agent-tasks](skills/agent-tasks/SKILL.md) | `/emb-project:agent-tasks` | ✅ 已发布 | 把阶段目标拆成交给 AI agent 或人执行的执行 issue（一个 issue 一个 PR、范围写成目录、开发与实板测试分开），并按清单验收 PR 与实板记录 |
+| [agent-tasks](skills/agent-tasks/SKILL.md) | `/emb-project:agent-tasks` | ✅ 已发布 | 编写交给 AI agent 或同事执行的 issue，并验收交回的 PR 和实板测试结果 |
 | risk-register | `/emb-project:risk-register` | 📝 规划中 | 项目风险登记与跟踪：概率、影响、触发条件、应对措施、复核节奏 |
 | status-report | `/emb-project:status-report` | 📝 规划中 | 从 issue 总览生成周报 / 阶段状态汇报 |
 | change-control | `/emb-project:change-control` | 📝 规划中 | 设计变更（ECN）管理：变更原因、影响范围、涉及的板与版本、验证要求 |
