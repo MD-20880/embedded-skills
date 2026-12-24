@@ -1,7 +1,7 @@
 ---
 max_turns: 20
 allowed_tools: [Read, Glob, Grep, Skill]
-tags: [technical-writing, positive]
+tags: [writing-style, positive]
 ---
 
 把下面的讨论记录写成一节正式的协议说明，主题是“心跳机制”，读者是第一次接入这条链路的固件工程师。直接返回正文。
