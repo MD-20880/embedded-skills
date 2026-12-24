@@ -1,8 +1,8 @@
 {
   "name": "emb-repo",
   "displayName": "Embedded Repo",
-  "version": "0.14.0",
-  "description": "嵌入式仓库管理：受控文件登记、MCU 引脚资料和版本管理。Embedded repository management: controlled document registry, MCU pin maps and releases.",
+  "version": "0.14.1",
+  "description": "嵌入式仓库管理：受控文件登记和 MCU 引脚资料。Embedded repository management: controlled document registry and MCU pin maps.",
   "author": {
     "name": "MD-20880"
   },

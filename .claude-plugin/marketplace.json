@@ -8,19 +8,7 @@
     {
       "name": "emb-design",
       "source": "./plugins/emb-design",
-      "description": "嵌入式方案设计：需求拆解、方案对比与选型、资源预算、架构决策记录（ADR）。Embedded solution design: requirements, trade-off analysis, resource budgets, ADRs.",
-      "category": "embedded"
-    },
-    {
-      "name": "emb-drivers",
-      "source": "./plugins/emb-drivers",
-      "description": "外设驱动开发：从芯片手册提取寄存器与时序、编写与移植 I2C/SPI/UART 等外设驱动。Peripheral driver development from datasheets, porting across MCUs.",
-      "category": "embedded"
-    },
-    {
-      "name": "emb-bringup",
-      "source": "./plugins/emb-bringup",
-      "description": "板级 bring-up 与验证：上电检查、验证程序、软硬件问题定位、验证记录归档。Board bring-up, validation programs, HW/SW triage, validation records.",
+      "description": "架构决策记录（ADR）的编写与维护。Writing and maintaining architecture decision records (ADRs).",
       "category": "embedded"
     },
     {
@@ -32,7 +20,7 @@
     {
       "name": "emb-docs",
       "source": "./plugins/emb-docs",
-      "description": "工程文档编写、改写与审查，覆盖协议、设计及交付文档。Write, rewrite, and review engineering documentation, including protocols, designs, and delivery documents.",
+      "description": "工程文档的编写、改写与审查。Write, rewrite, and review engineering documentation.",
       "category": "embedded"
     },
     {
@@ -44,8 +32,12 @@
     {
       "name": "emb-repo",
       "source": "./plugins/emb-repo",
-      "description": "嵌入式仓库管理：受控文件登记、MCU 引脚资料、文档/构建目录和版本管理。Embedded repository management: controlled document registry, MCU pin maps, layout and releases.",
+      "description": "嵌入式仓库管理：受控文件登记和 MCU 引脚资料。Embedded repository management: controlled document registry and MCU pin maps.",
       "category": "embedded"
     }
-  ]
+  ],
+  "renames": {
+    "emb-drivers": null,
+    "emb-bringup": null
+  }
 }
