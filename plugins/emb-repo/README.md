@@ -14,7 +14,7 @@
 | Skill | 调用方式 | 状态 | 作用 |
 | --- | --- | --- | --- |
 | [project-profile](skills/project-profile/SKILL.md) | `/emb-repo:project-profile` | ✅ 已发布 | 建立 / 更新 / 核查项目画像 `docs/embedded-profile.md`，供所有 skills 共用 |
-| [artifact-conventions](skills/artifact-conventions/SKILL.md) | `/emb-repo:artifact-conventions` | ✅ 已发布 | 定义受管理工程文件类型、项目 YAML 索引、身份与生命周期；普通文件保持轻量 |
+| [artifact-conventions](skills/artifact-conventions/SKILL.md) | `/emb-repo:artifact-conventions` | ✅ 已发布 | 用 YAML 登记表管理受控文件：哈希检查、冻结、历史追溯和基线导出 |
 | repo-layout | `/emb-repo:repo-layout` | 📝 规划中 | 梳理或执行目录与构建约定：新增板、硬件版本、程序时的落位与改动清单 |
 | docs-index-sync | `/emb-repo:docs-index-sync` | 📝 规划中 | 检查并同步 README、文档索引与实际目录 |
 | release-notes | `/emb-repo:release-notes` | 📝 规划中 | 整理版本变更记录与发布说明 |
@@ -55,32 +55,9 @@ hook 只读取插件自身文件和项目登记表，不审批、不拦截、不
 
 修改 hook 后，运行 `python3 skills/artifact-conventions/scripts/selfcheck.py` 自检（仓库 lint 也会自动运行它）。
 
-## 受管理工程文件（Artifact Conventions）
-
-创建目标、事实、交付、结论等工程文件时，先识别当前项目已声明的管理类型。符合类型的文件，默认在同一次变更中维护该仓库**唯一的 YAML 工程文件登记入口**（推荐 `docs/engineering-artifacts.yaml`）；普通源码、脚本和随手笔记不被额外要求登记。
-
-登记表管理稳定 ID、类型、相对路径、通用生命周期和适用范围；专业文件管理内容、专属批准状态及证据。可用 [示例](skills/artifact-conventions/assets/engineering-artifacts.example.yaml) 从零建立，但不要把示例当成已部署的项目事实。登记表不同于普通文档导航索引；细节见 `/emb-repo:artifact-conventions`。
-
-**只有仓库中的文件才能登记。** 飞书、网盘、在线表格等外部系统中的内容不在管理范围内；需要纳管时，由负责人把文件或其导出快照提交进仓库后再登记，原链接可记在条目的 `source` 字段。
-
-### 可选：受控文件 hash 校验
-
-项目在登记表顶层声明 `integrity: sha256` 后，每个条目记录文件内容的 sha256，CI 用 `registry_check.py check --base <目标分支>` 发现受控文件的修改：
-
-| 条目状态 | 文件改动后的要求 |
-| --- | --- |
-| `draft`、`active` | 在同一变更中运行 `registry_check.py update <id>` 更新 hash |
-| `superseded`、`archived` | 冻结，不允许修改；应新建修订并用 `supersedes` 取代 |
-
-- hash 只说明“受控文件变了”，不代表改动已批准；需要指定把关人时，配合 CODEOWNERS（模板见 `skills/artifact-conventions/assets/ci/`）。
-- 启用步骤（复制工具与 CI 模板、写入基线）：[adoption-and-integration.md](skills/artifact-conventions/references/adoption-and-integration.md#启用完整性校验项目可选)；规则细节：[registry-format.md 第 6 节](skills/artifact-conventions/references/registry-format.md#6-完整性校验可选由项目启用)。
-- 追溯与基线：`registry_check.py history <id>` 列出一份受控文件历次的改动（含改了文件却没更新登记的提交），`baseline --ref <标签>` 导出某个版本的受控基线清单；见 [registry-format.md 第 6.3 节](skills/artifact-conventions/references/registry-format.md#63-追溯与基线导出)。
-- 条目之间的关系：登记表可写 `depends_on`、`refines`、`verifies`、`supersedes`，并按层声明允许的依赖方向；`registry_check.py relations` 检查悬空引用和取代成环（失败），以及依赖成环、跨层方向不对（只提醒）；`relations --of <id>` 列出改动影响范围。
-- 未声明 `integrity` 的项目不受影响。
-
 ## 依赖的项目画像章节
 
-全部章节（本插件负责生成画像）。画像规范见 [profile-spec](../emb-repo/skills/project-profile/references/profile-spec.md)；项目中尚无画像时，先运行 `/emb-repo:project-profile`。
+全部章节（本插件负责生成画像）；artifact-conventions 不读取画像。画像规范见 [profile-spec](../emb-repo/skills/project-profile/references/profile-spec.md)；项目中尚无画像时，先运行 `/emb-repo:project-profile`。
 
 ## 安装
 

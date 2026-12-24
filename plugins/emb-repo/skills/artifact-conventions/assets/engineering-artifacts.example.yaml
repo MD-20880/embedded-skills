@@ -1,41 +1,27 @@
-# Project engineering artifact registry — 示例，不包含真实项目事实
+# 受控文件登记表示例，不包含真实项目事实
 schema_version: 1
-# 初次采用时若尚未盘点所有历史管理类型文件，可临时声明覆盖不完整：
+# 尚未登记全部受控文件时保留；登记完整后删除
 coverage: partial
-# 可选：启用完整性校验后，每个条目需要由 registry_check.py update 写入 sha256（见 registry-format.md 第 6 节）
+# 启用哈希检查时取消注释，并运行 registry_check.py update --all
 # integrity: sha256
 types:
-  goal:
-    purpose: "What we want: requirements, specifications, interfaces, designs"
-  fact:
-    purpose: "Physical facts with sources: boards, parts, pins, connections, limits"
-  delivery:
-    purpose: "What was delivered at a milestone, compared against goals"
-  conclusion:
-    purpose: "Question, conclusion, basis and how to reproduce; includes decisions"
+  specification:
+    purpose: "协议和接口契约"
+  decision:
+    purpose: "架构决策记录"
   reference:
-    purpose: "Versioned external source kept as-is: datasheets, schematics, standards"
-  # 项目可在这里声明更多需要管理的类型
+    purpose: "外部原件：数据手册、原理图、标准"
 
 artifacts:
-  - id: HW-BOARD-A-001
-    type: fact
-    path: docs/hardware/board-rev-a.md
-    status: draft
-    scope: ["project"]
-    # 可选关系字段（registry-format.md 第 7 节）：只写真实存在的关系
-    depends_on: [SPEC-LINK-001]
-
   - id: SPEC-LINK-001
-    type: goal
+    type: specification
     path: docs/protocols/link-v1.md
     status: draft
     scope: ["product:prototype", "board:rev-a"]
     revision: "0.1"
 
   - id: ADR-0001
-    type: conclusion
+    type: decision
     path: docs/adr/0001-link-strategy.md
     status: draft
     scope: ["project"]
-    # ADR 正文中具体状态（如 Proposed/Accepted）由专业 ADR 流程维护
