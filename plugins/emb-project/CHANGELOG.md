@@ -6,13 +6,14 @@
 
 ### 变更
 
-- **不兼容**：`agent-tasks` 的分层、角色、状态流转、编写、交付和验收合并到 `SKILL.md`，删除 `references/method.md`。
+- **不兼容**：`agent-tasks` 的执行流程和规则改为由各仓库规定。原 `references/method.md` 精简为可复制到仓库的 `assets/agent-workflow.md`，仓库没有流程文档时按它执行。
 - 实板测试的结论和关键数据写在 issue 中，不再每次提交一篇记录。
 - 执行 issue 模板移到 `assets/execution-issue.md`。
 
 ### 新增
 
-- `agent-tasks`：现有 issue 能直接执行时不另建；停止前先重试；受阻时写明步骤、尝试和所需条件；返工多次不通过时交决策人；证据不足时不下结论。
+- `agent-tasks`：帮助仓库建立执行流程。
+- `agent-tasks` 流程：现有 issue 能直接执行时不另建；停止前先重试；受阻时写明步骤、尝试和所需条件；返工多次不通过时交决策人；证据不足时不下结论。
 
 ### 移除
 
