@@ -2,6 +2,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.5.0] - 2026-12-24
+
+### 移除
+
+- **不兼容**：删除 `agent-tasks` 及其评测用例。交给 agent 执行的流程和规则由各仓库自己的文档规定。
+
 ## [0.4.1] - 2026-12-24
 
 ### 变更
