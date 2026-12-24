@@ -2,6 +2,21 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.3.0] - 2026-12-24
+
+### 变更
+
+- `adr-write` 精简为五条规则、adrs 命令和引用标准。不再读取项目画像。
+- 用户要求记录时直接写入文件，不再逐步等待确认。`Accepted` 仍然只在决策人明确表态后设置。
+- 没有安装 adrs 时，按同样的格式手写。
+- `## Status` 改成中文后 `adrs status` 静默失败，已在 adrs 0.15.0 上复测。
+- 评测用例 `supersede-needs-confirm` 改为 `supersede-direct-write`，检查直接写入。新用例尚未运行。
+
+### 移除
+
+- 自定义的“决策信息”章节、是否需要 ADR 的判断条件、分步流程、自检清单和示例。项目已有的附加章节照旧遵循。
+- 修改关联 issue 的步骤。
+
 ## [0.2.0] - 2026-10-06
 
 ### 新增
