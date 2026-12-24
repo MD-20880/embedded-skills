@@ -12,7 +12,7 @@
 
 ```text
 /plugin marketplace add MD-20880/embedded-skills
-/plugin install emb-product@embedded-skills     # 按需安装领域插件
+/plugin install emb-project@embedded-skills     # 按需安装领域插件
 ```
 
 如果希望团队成员打开项目就自动获得本市场，在项目根目录执行一次下面的命令，并提交生成的 `.claude/settings.json`：
@@ -24,7 +24,7 @@ claude plugin marketplace add MD-20880/embedded-skills --scope project
 ### 2. 使用 skill
 
 - **自动触发**：直接描述任务（如“帮我看看这个 issue 能不能关”），Claude 会按 skill 的描述自动选用。
-- **手动调用**：输入 `/<插件名>:<skill名>`，如 `/emb-product:issue-tracking`。
+- **手动调用**：输入 `/<插件名>:<skill名>`，如 `/emb-project:issue-tracking`。
 
 ### 3. 更新
 
@@ -38,9 +38,15 @@ claude plugin marketplace add MD-20880/embedded-skills --scope project
 
 | 插件 | 领域 | 已发布 skill | 说明 |
 | --- | --- | --- | --- |
-| [emb-board](plugins/emb-board/README.md) | 板级支持 | — | MCU 引脚资料（`mcu-pin-map` 开发中） |
-| [emb-product](plugins/emb-product/README.md) | 产品级支持 | `issue-tracking` | issue（问题、验证、缺陷、任务）、证据等级、总览、EVT/DVT 阶段门禁 |
-| [emb-utils](plugins/emb-utils/README.md) | 常用工具 | `adr-write`、`artifact-conventions` | 架构决策记录、受控文件登记、工程文档写作（`writing-style` 开发中） |
+| [emb-repo](plugins/emb-repo/README.md) | 仓库管理 | `artifact-conventions` | 受控文件登记；MCU 引脚资料（`mcu-pin-map` 开发中） |
+| [emb-design](plugins/emb-design/README.md) | 方案设计 | `adr-write` | 架构决策记录（ADR） |
+| [emb-review](plugins/emb-review/README.md) | 嵌入式代码审查 | — | 中断与并发、内存与栈、可移植性专项审查 |
+| [emb-docs](plugins/emb-docs/README.md) | 工程文档 | — | 文档编写、改写与审查（`writing-style` 开发中） |
+| [emb-project](plugins/emb-project/README.md) | 项目管理 | `issue-tracking` | issue（问题、验证、缺陷、任务）、证据等级、总览、EVT/DVT 阶段门禁 |
+| [emb-board](plugins/emb-board/README.md) | 板级支持 | — | 暂无 skill |
+| [emb-product](plugins/emb-product/README.md) | 产品级支持 | — | 暂无 skill |
+| [emb-test](plugins/emb-test/README.md) | 测试支持 | — | 暂无 skill |
+| [emb-utils](plugins/emb-utils/README.md) | 常用工具支持 | — | 暂无 skill |
 
 每个插件 README 列出了它的 skill。
 
@@ -66,7 +72,7 @@ embedded-skills/
 | 约定 | 内容 | 详见 |
 | --- | --- | --- |
 | 分层 | skill 只写**通用方法**；项目事实写在各项目自己的文档和代码里 | [架构说明](docs/architecture.md) |
-| 命名 | 插件 `emb-<领域>`，skill 用 kebab-case 动宾或名词短语，调用形如 `/emb-utils:adr-write` | [编写规范](docs/authoring-guide.md) |
+| 命名 | 插件 `emb-<领域>`，skill 用 kebab-case 动宾或名词短语，调用形如 `/emb-design:adr-write` | [编写规范](docs/authoring-guide.md) |
 | 语言 | 正文中文；`description` 中英并列，提升自动触发命中率 | [编写规范](docs/authoring-guide.md) |
 | 质量 | 每个 skill 至少一个正向和一个反向评测用例；PR 必须通过 lint 与官方校验 | [评测指南](docs/evals.md) |
 | 版本 | 每个插件独立语义化版本，改动即升版本并写 CHANGELOG | [发布流程](docs/release.md) |

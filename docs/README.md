@@ -7,4 +7,4 @@
 | 新增或修改一个 skill | [贡献指南](../CONTRIBUTING.md) → [编写规范](authoring-guide.md) |
 | 为 skill 写评测用例、运行评测 | [评测指南](evals.md) |
 | 升级版本、发布插件 | [发布流程](release.md) |
-| 查看某个领域有哪些 skill | 各插件 README：[emb-board](../plugins/emb-board/README.md)、[emb-product](../plugins/emb-product/README.md)、[emb-utils](../plugins/emb-utils/README.md) |
+| 查看某个领域有哪些 skill | 各插件 README：[emb-repo](../plugins/emb-repo/README.md)、[emb-design](../plugins/emb-design/README.md)、[emb-review](../plugins/emb-review/README.md)、[emb-docs](../plugins/emb-docs/README.md)、[emb-project](../plugins/emb-project/README.md)、[emb-board](../plugins/emb-board/README.md)、[emb-product](../plugins/emb-product/README.md)、[emb-test](../plugins/emb-test/README.md)、[emb-utils](../plugins/emb-utils/README.md) |

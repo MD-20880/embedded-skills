@@ -1,7 +1,7 @@
 # 受控工程文件完整性检查（GitHub Actions 模板）
 # 用法：复制到项目的 .github/workflows/artifact-integrity.yml，
 #       并把 registry_check.py 复制到项目的 tools/registry_check.py。
-# 规则说明：emb-utils 插件的 artifact-conventions skill。
+# 规则说明：emb-repo 插件的 artifact-conventions skill。
 name: Artifact integrity
 
 on:

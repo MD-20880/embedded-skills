@@ -3,7 +3,7 @@
 
 Usage:
     python3 tools/new_skill.py <plugin> <skill-name>
-    python3 tools/new_skill.py emb-product status-report
+    python3 tools/new_skill.py emb-review pr-review
 
 Creates:
     plugins/<plugin>/skills/<skill>/SKILL.md            (from templates/skill)

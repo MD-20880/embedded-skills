@@ -1,26 +1,14 @@
 {
   "name": "emb-utils",
   "displayName": "Embedded Utils",
-  "version": "0.15.0",
-  "description": "常用工具：工程文档写作、架构决策记录（ADR）和受控文件登记。Common tools: engineering writing, architecture decision records (ADRs) and a controlled document registry.",
+  "version": "0.1.0",
+  "description": "常用工具支持。Common tool support.",
   "author": {
     "name": "MD-20880"
   },
   "repository": "https://github.com/MD-20880/embedded-skills",
   "keywords": [
     "embedded",
-    "documentation",
-    "writing-style",
-    "adr",
-    "artifacts",
-    "registry"
-  ],
-  "userConfig": {
-    "integrity_reminders": {
-      "type": "boolean",
-      "title": "受控文件 hash 提醒 / Registry hash reminders",
-      "description": "开启时，在启用了 integrity: sha256 的项目中编辑受控文件后，提醒更新登记表 hash；编辑冻结文件时提醒撤销。只注入提示，不拦截。On: after editing a managed file, remind to update its registry hash.",
-      "default": true
-    }
-  }
+    "utils"
+  ]
 }

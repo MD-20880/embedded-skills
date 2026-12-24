@@ -6,31 +6,62 @@
   },
   "plugins": [
     {
+      "name": "emb-design",
+      "source": "./plugins/emb-design",
+      "description": "架构决策记录（ADR）的编写与维护。Writing and maintaining architecture decision records (ADRs).",
+      "category": "embedded"
+    },
+    {
+      "name": "emb-review",
+      "source": "./plugins/emb-review",
+      "description": "嵌入式代码审查：中断与并发、内存与栈、时序、可移植性等专项审查。Embedded code review: ISR/concurrency, memory/stack, timing, portability.",
+      "category": "embedded"
+    },
+    {
+      "name": "emb-docs",
+      "source": "./plugins/emb-docs",
+      "description": "工程文档的编写、改写与审查。Write, rewrite, and review engineering documentation.",
+      "category": "embedded"
+    },
+    {
+      "name": "emb-project",
+      "source": "./plugins/emb-project",
+      "description": "嵌入式产品开发的项目管理：issue（问题、验证、缺陷、任务）、验证矩阵、总览与 EVT/DVT/PVT/MP 阶段门禁。Project management for embedded product development: issues, verification matrices, overviews and stage gates.",
+      "category": "embedded"
+    },
+    {
+      "name": "emb-repo",
+      "source": "./plugins/emb-repo",
+      "description": "嵌入式仓库管理：受控文件登记和 MCU 引脚资料。Embedded repository management: controlled document registry and MCU pin maps.",
+      "category": "embedded"
+    },
+    {
       "name": "emb-board",
       "source": "./plugins/emb-board",
-      "description": "板级支持：把网表整理成 MCU 引脚资料。Board-level support: MCU pin maps from netlists.",
+      "description": "板级支持。Board-level support.",
       "category": "embedded"
     },
     {
       "name": "emb-product",
       "source": "./plugins/emb-product",
-      "description": "产品级支持：issue（问题、验证、缺陷、任务）、验证矩阵、总览与 EVT/DVT/PVT/MP 阶段门禁。Product-level support: issues, verification matrices, overviews and stage gates.",
+      "description": "产品级支持。Product-level support.",
+      "category": "embedded"
+    },
+    {
+      "name": "emb-test",
+      "source": "./plugins/emb-test",
+      "description": "测试支持。Testing support.",
       "category": "embedded"
     },
     {
       "name": "emb-utils",
       "source": "./plugins/emb-utils",
-      "description": "常用工具：工程文档写作、架构决策记录（ADR）和受控文件登记。Common tools: engineering writing, architecture decision records (ADRs) and a controlled document registry.",
+      "description": "常用工具支持。Common tool support.",
       "category": "embedded"
     }
   ],
   "renames": {
     "emb-drivers": null,
-    "emb-bringup": null,
-    "emb-review": null,
-    "emb-repo": "emb-utils",
-    "emb-docs": "emb-utils",
-    "emb-design": "emb-utils",
-    "emb-project": "emb-product"
+    "emb-bringup": null
   }
 }

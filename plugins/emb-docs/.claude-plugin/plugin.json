@@ -1,0 +1,18 @@
+{
+  "name": "emb-docs",
+  "displayName": "Embedded Docs",
+  "version": "0.4.1",
+  "description": "工程文档的编写、改写与审查。Write, rewrite, and review engineering documentation.",
+  "author": {
+    "name": "MD-20880"
+  },
+  "repository": "https://github.com/MD-20880/embedded-skills",
+  "keywords": [
+    "embedded",
+    "protocol",
+    "spec",
+    "documentation",
+    "writing-style",
+    "test-vectors"
+  ]
+}

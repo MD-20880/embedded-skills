@@ -14,7 +14,7 @@
 
 ```bash
 claude plugin marketplace add ./           # 在本仓库根目录执行
-claude plugin install emb-utils@embedded-skills
+claude plugin install emb-repo@embedded-skills
 ```
 
 ## 新增一个 skill
@@ -35,7 +35,7 @@ claude plugin install emb-utils@embedded-skills
 2. **生成骨架**：
 
    ```bash
-   python3 tools/new_skill.py <插件> <skill名>      # 例：python3 tools/new_skill.py emb-product status-report
+   python3 tools/new_skill.py <插件> <skill名>      # 例：python3 tools/new_skill.py emb-review pr-review
    ```
 
    生成 `skills/<skill>/`、`evals/<skill>/{basic,no-trigger}/`，并把插件 README 中该 skill 的状态改为 🚧 开发中。
@@ -62,5 +62,5 @@ claude plugin install emb-utils@embedded-skills
 
 ## 提交规范
 
-- 提交信息格式：`<插件或范围>: <做了什么>`，例如 `emb-utils: add adr-write skill`、`tools: check eval placeholders`。
+- 提交信息格式：`<插件或范围>: <做了什么>`，例如 `emb-design: add adr-write skill`、`tools: check eval placeholders`。
 - 一个 PR 聚焦一件事；跨插件的规范调整与单个 skill 的改动分开提交。
