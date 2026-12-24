@@ -14,7 +14,7 @@
 | Skill | 调用方式 | 状态 | 作用 |
 | --- | --- | --- | --- |
 | [project-profile](skills/project-profile/SKILL.md) | `/emb-repo:project-profile` | ✅ 已发布 | 建立 / 更新 / 核查项目画像 `docs/embedded-profile.md`，供所有 skills 共用 |
-| [engineering-principles](skills/engineering-principles/SKILL.md) | `/emb-repo:engineering-principles` | ✅ 已发布 | 提供工程知识、假设与承诺、契约一致性、证据与交接原则；SessionStart/SubagentStart 注入精简原则 |
+| [engineering-principles](skills/engineering-principles/SKILL.md) | `/emb-repo:engineering-principles` | ✅ 已发布 | 六条默认工程原则和六条规则；会话开始和子 Agent 启动时自动注入 |
 | [artifact-conventions](skills/artifact-conventions/SKILL.md) | `/emb-repo:artifact-conventions` | ✅ 已发布 | 定义受管理工程文件类型、项目 YAML 索引、身份与生命周期；普通文件保持轻量 |
 | repo-layout | `/emb-repo:repo-layout` | 📝 规划中 | 梳理或执行目录与构建约定：新增板、硬件版本、程序时的落位与改动清单 |
 | docs-index-sync | `/emb-repo:docs-index-sync` | 📝 规划中 | 检查并同步 README、文档索引与实际目录 |
@@ -37,11 +37,10 @@
 
 | 时机 | 注入内容 | 大约体积 | 开关 |
 | --- | --- | --- | --- |
-| 会话开始（`SessionStart`） | 完整的 [轻量工程原则](skills/engineering-principles/references/core-principles.md)（8 条） | 约 2K 字符 | `inject_principles` |
-| 子 Agent 启动（`SubagentStart`） | 一行精简版：8 条原则的标题 | 约 200 字符 | `inject_principles` |
+| 会话开始（`SessionStart`）、子 Agent 启动（`SubagentStart`） | [工程默认原则](skills/engineering-principles/SKILL.md)全文 | 约 500 字符 | `inject_principles` |
 | 编辑文件后（`PostToolUse`，Edit / Write） | 仅当改的是**启用了 hash 校验的受控文件**时：提示更新 hash，或提示该文件已冻结、应撤销 | 约 200 字符，其余情况不输出 | `integrity_reminders` |
 
-hook 只读取插件自身文件和项目登记表，不审批、不拦截、不写入仓库、不访问网络。编辑提醒在编辑完成后才送达，所以它不能阻止编辑，只能让 Claude 立即补上 hash 或撤销；最终由项目 CI 把关。需要完整说明时，调用 `/emb-repo:engineering-principles`；普通编码任务不会因此被要求写管理报告。
+hook 只读取插件自身文件和项目登记表，不审批、不拦截、不写入仓库、不访问网络。编辑提醒在编辑完成后才送达，所以它不能阻止编辑，只能让 Claude 立即补上 hash 或撤销；最终由项目 CI 把关。
 
 ### 关闭自动注入
 

@@ -2,6 +2,17 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.11.0] - 2026-12-24
+
+### 变更
+
+- `engineering-principles` 精简为六条原则和六条规则，全部写在 `SKILL.md`。不再读取项目画像。
+- 会话开始和子 Agent 启动时都注入 `SKILL.md` 正文。原来会话注入 `core-principles.md`，子 Agent 只注入一行标题。
+
+### 移除
+
+- 四份参考文件：核心原则、知识类型与 ADR 判断、冲突与交接、文档边界。其中的边界判断保留为规则。
+
 ## [0.10.1] - 2026-12-24
 
 ### 修复

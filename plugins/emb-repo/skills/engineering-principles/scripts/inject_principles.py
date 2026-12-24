@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Inject the shared engineering principles at Claude Code hook events.
 
-- SessionStart: the full light-weight text of references/core-principles.md.
-- SubagentStart: a one-line digest built from the same file (the bold rule
-  titles), so subagents doing narrow tasks pay only a few dozen tokens.
+Both SessionStart and SubagentStart get the body of SKILL.md (without frontmatter).
 - Disabled when the plugin option `inject_principles` is off
   (exported by Claude Code as CLAUDE_PLUGIN_OPTION_INJECT_PRINCIPLES).
 
@@ -15,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-CORE = Path(__file__).resolve().parent.parent / "references" / "core-principles.md"
+SKILL = Path(__file__).resolve().parent.parent / "SKILL.md"
 OPTION = "CLAUDE_PLUGIN_OPTION_INJECT_PRINCIPLES"
 OFF_VALUES = {"false", "0", "no", "off"}
 
@@ -24,11 +22,10 @@ def enabled():
     return os.environ.get(OPTION, "true").strip().lower() not in OFF_VALUES
 
 
-def digest(core):
-    """One line listing the numbered rule titles, e.g. '1. **角色分明**：…' -> '角色分明'."""
-    titles = re.findall(r"^\d+\.\s*\*\*(.+?)\*\*", core, re.MULTILINE)
-    return ("工程默认原则（精简，来自 emb-repo）：" + "；".join(titles)
-            + "。项目正式约束和用户要求优先；普通任务保持轻量，复杂工程判断可调用 /emb-repo:engineering-principles。")
+def principles():
+    """Body of SKILL.md, without the YAML frontmatter."""
+    text = SKILL.read_text(encoding="utf-8")
+    return re.sub(r"\A---\r?\n.*?\r?\n---\r?\n", "", text, count=1, flags=re.DOTALL).strip()
 
 
 def main():
@@ -39,7 +36,7 @@ def main():
     if event not in ("SessionStart", "SubagentStart") or not enabled():
         return 0
     try:
-        core = CORE.read_text(encoding="utf-8").strip()
+        core = principles()
     except OSError:
         return 0
     if not core:
@@ -52,7 +49,7 @@ def main():
         sys.stdout.buffer.write(json.dumps({
             "hookSpecificOutput": {
                 "hookEventName": "SubagentStart",
-                "additionalContext": digest(core),
+                "additionalContext": core,
             }
         }).encode("ascii") + b"\n")
     return 0

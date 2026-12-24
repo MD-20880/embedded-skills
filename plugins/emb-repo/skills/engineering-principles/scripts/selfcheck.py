@@ -14,14 +14,13 @@ from pathlib import Path
 SKILL_DIR = Path(__file__).resolve().parents[1]
 PLUGIN_DIR = SKILL_DIR.parents[1]
 INJECT = SKILL_DIR / "scripts" / "inject_principles.py"
-CORE = SKILL_DIR / "references" / "core-principles.md"
+SKILL = SKILL_DIR / "SKILL.md"
 HOOK = PLUGIN_DIR / "hooks" / "hooks.json"
 MANIFEST = PLUGIN_DIR / ".claude-plugin" / "plugin.json"
 SCRIPT_ARG = "${CLAUDE_PLUGIN_ROOT}/skills/engineering-principles/scripts/inject_principles.py"
 HOOK_CMD = f'sh "${{CLAUDE_PLUGIN_ROOT}}/hooks/run-python.sh" "{SCRIPT_ARG}"'
 OPTION = "CLAUDE_PLUGIN_OPTION_INJECT_PRINCIPLES"
-SESSION_LIMIT = 4000   # well under Claude Code's 10,000-character hook output cap
-DIGEST_LIMIT = 300
+LIMIT = 1500   # injected into every session and subagent
 failures = []
 
 
@@ -56,8 +55,8 @@ def main():
             stream.reconfigure(errors="replace", **({} if stream.isatty() else {"encoding": "utf-8"}))
         except (AttributeError, ValueError):
             pass
-    core = CORE.read_text(encoding="utf-8").strip()
-    check(150 <= len(core) <= SESSION_LIMIT, f"core-principles.md 长度 {len(core)} 不在 150~{SESSION_LIMIT} 字符")
+    core = SKILL.read_text(encoding="utf-8").split("\n---\n", 1)[1].strip()
+    check(150 <= len(core) <= LIMIT, f"SKILL.md 正文长度 {len(core)} 不在 150~{LIMIT} 字符")
 
     cfg = json.loads(HOOK.read_text(encoding="utf-8"))
     for event in ("SessionStart", "SubagentStart"):
@@ -73,15 +72,13 @@ def main():
           "plugin.json 须声明 userConfig.inject_principles（boolean，默认 true）")
 
     a = run("SessionStart")
-    check(a.returncode == 0 and a.stdout.strip() == core, "SessionStart 应原样输出 core-principles.md")
+    check(a.returncode == 0 and a.stdout.strip() == core, "SessionStart 应原样输出 SKILL.md 正文")
 
     b = run("SubagentStart")
     try:
         data = json.loads(b.stdout)["hookSpecificOutput"]
-        text = data["additionalContext"]
         check(data["hookEventName"] == "SubagentStart", "SubagentStart: hookEventName 错误")
-        check(0 < len(text) <= DIGEST_LIMIT, f"SubagentStart 精简版长度 {len(text)} 超过 {DIGEST_LIMIT}")
-        check(text.count("；") >= 5, "SubagentStart 精简版应列出全部原则标题")
+        check(data["additionalContext"] == core, "SubagentStart 应注入 SKILL.md 正文")
     except (ValueError, KeyError) as exc:
         check(False, f"SubagentStart 输出不是预期 JSON：{exc}")
 
@@ -108,7 +105,7 @@ def main():
         print("FAIL " + f)
     if failures:
         return 1
-    print("PASS engineering-principles hooks: session, subagent digest, option off/on, unrelated event")
+    print("PASS engineering-principles hooks: session, subagent, option off/on, unrelated event")
     return 0
 
 
