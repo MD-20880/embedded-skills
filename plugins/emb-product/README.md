@@ -1,4 +1,4 @@
-# emb-project · 项目管理
+# emb-product · 产品级支持
 
 管理嵌入式产品开发的推进过程：让每个 issue 一眼看出“完没完、卡在哪、谁拍板”，并回答“离下一个开发阶段还差什么”。
 
@@ -14,7 +14,7 @@
 
 | Skill | 调用方式 | 状态 | 作用 |
 | --- | --- | --- | --- |
-| [issue-tracking](skills/issue-tracking/SKILL.md) | `/emb-project:issue-tracking` | ✅ 已发布 | 四类 issue（问题、验证、缺陷、任务）的写法与关闭方式，证据等级 L0–L4，总览与阶段门禁检查 |
+| [issue-tracking](skills/issue-tracking/SKILL.md) | `/emb-product:issue-tracking` | ✅ 已发布 | 四类 issue（问题、验证、缺陷、任务）的写法与关闭方式，证据等级 L0–L4，总览与阶段门禁检查 |
 
 > 状态说明：✅ 已发布（含评测用例）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
@@ -22,14 +22,14 @@
 
 | 场景 | 用哪个 |
 | --- | --- |
-| 验证项的判据、判定与关闭（“过没过”） | `emb-project:issue-tracking` |
-| 技术方案的取舍与决策记录 | `emb-design:adr-write`；对应的“问题”issue 以 ADR 作为答案，问题 issue 的“决策记录”链接 ADR |
+| 验证项的判据、判定与关闭（“过没过”） | `emb-product:issue-tracking` |
+| 技术方案的取舍与决策记录 | `emb-utils:adr-write`；对应的“问题”issue 以 ADR 作为答案，问题 issue 的“决策记录”链接 ADR |
 
 ## 安装
 
 ```text
 /plugin marketplace add MD-20880/embedded-skills
-/plugin install emb-project@embedded-skills
+/plugin install emb-product@embedded-skills
 ```
 
 ## 版本

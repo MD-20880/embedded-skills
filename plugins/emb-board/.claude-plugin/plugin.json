@@ -1,0 +1,16 @@
+{
+  "name": "emb-board",
+  "displayName": "Embedded Board",
+  "version": "0.1.0",
+  "description": "板级支持：把网表整理成 MCU 引脚资料。Board-level support: MCU pin maps from netlists.",
+  "author": {
+    "name": "MD-20880"
+  },
+  "repository": "https://github.com/MD-20880/embedded-skills",
+  "keywords": [
+    "embedded",
+    "board",
+    "netlist",
+    "mcu-pin-map"
+  ]
+}

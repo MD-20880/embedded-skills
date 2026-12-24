@@ -1,6 +1,14 @@
-# emb-repo 变更记录
+# emb-utils 变更记录
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [0.15.0] - 2026-12-24
+
+### 变更
+
+- **不兼容**：插件由 `emb-repo` 改名为 `emb-utils`。以下为改名前的记录。
+- 移入 `writing-style`（原 `emb-docs` 0.4.1）和 `adr-write`（原 `emb-design` 0.3.2），内容不变。
+- 移出 `mcu-pin-map`，见 `emb-board`。
 
 ## [0.14.1] - 2026-12-24
 

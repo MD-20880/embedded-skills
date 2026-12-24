@@ -1,6 +1,12 @@
-# emb-project 变更记录
+# emb-product 变更记录
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [0.6.0] - 2026-12-24
+
+### 变更
+
+- **不兼容**：插件由 `emb-project` 改名为 `emb-product`，调用改为 `/emb-product:issue-tracking`。以下为改名前的记录。
 
 ## [0.5.1] - 2026-12-24
 

@@ -1,23 +1,19 @@
 {
-  "name": "emb-repo",
-  "displayName": "Embedded Repo",
-  "version": "0.14.1",
-  "description": "嵌入式仓库管理：受控文件登记和 MCU 引脚资料。Embedded repository management: controlled document registry and MCU pin maps.",
+  "name": "emb-utils",
+  "displayName": "Embedded Utils",
+  "version": "0.15.0",
+  "description": "常用工具：工程文档写作、架构决策记录（ADR）和受控文件登记。Common tools: engineering writing, architecture decision records (ADRs) and a controlled document registry.",
   "author": {
     "name": "MD-20880"
   },
   "repository": "https://github.com/MD-20880/embedded-skills",
   "keywords": [
     "embedded",
-    "repo",
-    "cmake",
-    "release",
     "documentation",
-    "knowledge",
+    "writing-style",
     "adr",
     "artifacts",
-    "registry",
-    "mcu-pin-map"
+    "registry"
   ],
   "userConfig": {
     "integrity_reminders": {

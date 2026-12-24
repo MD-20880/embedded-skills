@@ -1,20 +1,20 @@
-# emb-repo · 项目 Repo 管理
+# emb-utils · 常用工具
 
-维护嵌入式仓库的“地基”：受控文件登记和 MCU 引脚资料。
-
-## 适用场景
-
-- 登记、修改或取代受控文件，检查登记表
-- 把网表整理成 MCU 引脚资料
+不限于某块板或某个产品阶段的工具。
 
 ## Skills
 
 | Skill | 调用方式 | 状态 | 作用 |
 | --- | --- | --- | --- |
-| [artifact-conventions](skills/artifact-conventions/SKILL.md) | `/emb-repo:artifact-conventions` | ✅ 已发布 | 用 YAML 登记表管理受控文件：哈希检查、冻结、历史追溯和基线导出 |
-| [mcu-pin-map](skills/mcu-pin-map/SKILL.md) | `/emb-repo:mcu-pin-map` | 🚧 开发中 | 把网表整理成单个 MCU 的引脚与连接资料，检查已有资料是否过期 |
+| [writing-style](skills/writing-style/SKILL.md) | `/emb-utils:writing-style` | 🚧 开发中 | 编写、改写或只读审查工程文档，保留原始约束和证据范围 |
+| [adr-write](skills/adr-write/SKILL.md) | `/emb-utils:adr-write` | ✅ 已发布 | 编写和维护架构决策记录，采用 Nygard 格式，用 adrs 命令新建、取代、改状态和链接 |
+| [artifact-conventions](skills/artifact-conventions/SKILL.md) | `/emb-utils:artifact-conventions` | ✅ 已发布 | 用 YAML 登记表管理受控文件：哈希检查、冻结、历史追溯和基线导出 |
 
-> 状态说明：✅ 已发布（含评测用例）；🚧 开发中（实现和评测用例已加入，正式行为评测待运行）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
+> 状态说明：✅ 已发布（含评测用例）；🚧 开发中（已提供用例，行为评测待运行）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
+
+## 依赖的工具
+
+`adr-write` 使用 [adrs](https://github.com/joshrotenberg/adrs) 命令行工具（`cargo install adrs` 或 `brew install adrs`）。没有安装时按同样的格式手写。
 
 ## 受控文件 hash 提醒
 
@@ -28,10 +28,10 @@ hook 只读取插件自身文件和项目登记表，不审批、不拦截、不
 
 ### 关闭自动注入
 
-安装 `emb-repo` 就会带上这些 hook。不需要时可以关闭：
+安装 `emb-utils` 就会带上这些 hook。不需要时可以关闭：
 
-- 在 Claude Code 中打开 `/config`，找到 `emb-repo` 的“受控文件 hash 提醒 / Registry hash reminders”，设为关闭；或
-- 在终端执行：`echo '{"integrity_reminders":"false"}' | claude plugin configure emb-repo@embedded-skills --values-stdin`
+- 在 Claude Code 中打开 `/config`，找到 `emb-utils` 的“受控文件 hash 提醒 / Registry hash reminders”，设为关闭；或
+- 在终端执行：`echo '{"integrity_reminders":"false"}' | claude plugin configure emb-utils@embedded-skills --values-stdin`
 
 ### 运行要求
 
@@ -45,7 +45,7 @@ hook 只读取插件自身文件和项目登记表，不审批、不拦截、不
 
 ```text
 /plugin marketplace add MD-20880/embedded-skills
-/plugin install emb-repo@embedded-skills
+/plugin install emb-utils@embedded-skills
 ```
 
 ## 版本

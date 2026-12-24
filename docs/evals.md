@@ -19,7 +19,7 @@ plugins/<插件>/evals/
 
 - `evals/` 下的一级目录名必须是本插件已有的 skill 名。**【lint】**
 - 评测只加载被测插件本身。因此插件之间的依赖不要写在 `plugin.json`，否则被测插件不会被加载，所有“skill 被触发”的评分器都会失败。
-- 被测插件若带有 hook（如 `emb-repo` 的受控文件提醒），评测时 hook 会生效；判断“装与不装”的差值时要考虑这一点。
+- 被测插件若带有 hook（如 `emb-utils` 的受控文件提醒），评测时 hook 会生效；判断“装与不装”的差值时要考虑这一点。
 - 评测结果写在 `evals/results/`，已加入 `.gitignore`，不要提交。
 
 ## 2. 用例设计
@@ -59,7 +59,7 @@ arm: both
 
 ## 4. 运行
 
-在插件目录下运行（例如 `plugins/emb-repo`）：
+在插件目录下运行（例如 `plugins/emb-utils`）：
 
 ```bash
 # 迭代时：单个用例、单次运行、不跑无插件对照，最省钱
@@ -94,14 +94,14 @@ claude plugin eval . --scaffold --allow-tools Write "Bash(python3 *)" "Bash(git 
 
 | 插件 | 用例 | 结果（2026-10-06） |
 | --- | --- | --- |
-| emb-repo | `artifact-conventions/create-managed-spec` | 1.00（3 次，2026-10-12；纳管边界规则加入后 2 次，2026-10-13） |
-| emb-repo | `artifact-conventions/registry-inconsistency` | 1.00（3 次，2026-10-12） |
-| emb-repo | `artifact-conventions/no-trigger` | 1.00（3 次，2026-10-12） |
-| emb-repo | `artifact-conventions/integrity-update` | 1.00（3 次，2026-10-12；hook 改经 `run-python.sh` 启动后 2 次，2026-10-13；需 `--scaffold --allow-tools Write Edit Bash`） |
-| emb-repo | `artifact-conventions/integrity-frozen` | 1.00（3 次，2026-10-12；hook 改经 `run-python.sh` 启动后 2 次，2026-10-13；同上） |
-| emb-repo | `artifact-conventions/external-not-managed` | 装插件 1.00 / 不装插件 0.00，Δ +1.00（各 3 次，2026-10-13；需 `--scaffold --allow-tools Write Edit`） |
-| emb-project | `issue-tracking/close-check-checklist-done` | 1.00（3 次） |
-| emb-project | `issue-tracking/gate-review-dvt` | 1.00（3 次） |
-| emb-project | `issue-tracking/no-trigger-driver-code` | 1.00（3 次） |
-| emb-project | `issue-tracking/triage-symptom-vs-risk` | 1.00（1 次） |
-| emb-design | `adr-write/no-trigger` | 1.00（1 次） |
+| emb-utils | `artifact-conventions/create-managed-spec` | 1.00（3 次，2026-10-12；纳管边界规则加入后 2 次，2026-10-13） |
+| emb-utils | `artifact-conventions/registry-inconsistency` | 1.00（3 次，2026-10-12） |
+| emb-utils | `artifact-conventions/no-trigger` | 1.00（3 次，2026-10-12） |
+| emb-utils | `artifact-conventions/integrity-update` | 1.00（3 次，2026-10-12；hook 改经 `run-python.sh` 启动后 2 次，2026-10-13；需 `--scaffold --allow-tools Write Edit Bash`） |
+| emb-utils | `artifact-conventions/integrity-frozen` | 1.00（3 次，2026-10-12；hook 改经 `run-python.sh` 启动后 2 次，2026-10-13；同上） |
+| emb-utils | `artifact-conventions/external-not-managed` | 装插件 1.00 / 不装插件 0.00，Δ +1.00（各 3 次，2026-10-13；需 `--scaffold --allow-tools Write Edit`） |
+| emb-product | `issue-tracking/close-check-checklist-done` | 1.00（3 次） |
+| emb-product | `issue-tracking/gate-review-dvt` | 1.00（3 次） |
+| emb-product | `issue-tracking/no-trigger-driver-code` | 1.00（3 次） |
+| emb-product | `issue-tracking/triage-symptom-vs-risk` | 1.00（1 次） |
+| emb-utils | `adr-write/no-trigger` | 1.00（1 次） |

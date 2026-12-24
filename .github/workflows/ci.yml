@@ -45,7 +45,7 @@ jobs:
         run: python tools/lint_skills.py
       - name: 自检明细（确认 Windows 上各用例实际运行，而非 NOTE 跳过）
         run: |
-          python plugins/emb-repo/skills/artifact-conventions/scripts/selfcheck.py
+          python plugins/emb-utils/skills/artifact-conventions/scripts/selfcheck.py
 
   validate:
     name: 官方校验（claude plugin validate）

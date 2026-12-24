@@ -17,10 +17,9 @@
 ```text
 embedded-skills（本仓库 = 插件市场）
 └── marketplace.json
-    ├── emb-repo     ┐
-    ├── emb-design   ├── 各插件独立安装
-    ├── emb-docs     │
-    └── emb-project  ┘
+    ├── emb-board    ┐
+    ├── emb-product  ├── 各插件独立安装
+    └── emb-utils    ┘
             │
             │ /plugin install
             ▼
@@ -35,7 +34,7 @@ embedded-skills（本仓库 = 插件市场）
 | 市场目录 | `.claude-plugin/marketplace.json` | 登记所有插件及其路径，用户通过它添加市场、安装插件 |
 | 插件 | `plugins/emb-<领域>/` | 一个工作领域一个插件，可独立安装、独立版本 |
 | skill | `plugins/<插件>/skills/<skill>/` | `SKILL.md`（流程与规则）+ `references/`（按需加载的细节）+ `scripts/`（确定性的辅助脚本）+ `assets/`（复制到项目中使用的模板、表单） |
-| 插件 hook | `plugins/<插件>/hooks/hooks.json` | 在编辑文件后等事件上自动执行的只读脚本；目前仅 `emb-repo` 使用：受控文件 hash 提醒（见 4.8） |
+| 插件 hook | `plugins/<插件>/hooks/hooks.json` | 在编辑文件后等事件上自动执行的只读脚本；目前仅 `emb-utils` 使用：受控文件 hash 提醒（见 4.8） |
 | 评测用例 | `plugins/<插件>/evals/<skill>/<用例>/` | `claude plugin eval` 用例，验证 skill 能否被正确触发、产出是否达标 |
 | 模板与工具 | `templates/`、`tools/` | 新建 skill 的骨架、仓库规范检查 |
 | 仓库专用 skill | `.claude/skills/new-skill/` | 只在本仓库生效，引导通过对话沉淀新 skill |
@@ -51,10 +50,10 @@ embedded-skills（本仓库 = 插件市场）
 
 ### 4.2 按工作领域拆分为多个插件
 
-- **决策**：4 个插件 `emb-design / emb-docs / emb-project / emb-repo`。
-- **理由**：skill 数量增长后仍然好找；每个插件独立版本，改动影响面小；插件名就是调用前缀，`/emb-design:adr-write` 一眼可知领域。
+- **决策**：按工作对象分为 `emb-board`（板级）、`emb-product`（产品级）、`emb-test`（测试）和 `emb-utils`（常用工具）。`emb-test` 在有第一个 skill 时建立。
+- **理由**：skill 数量增长后仍然好找；每个插件独立版本，改动影响面小；插件名就是调用前缀，`/emb-utils:adr-write` 一眼可知领域。
 - **命名前缀 `emb-`**：插件名是全局命名空间，加前缀可以避免与用户安装的其他插件（如通用的 `docs`、`review`）冲突。
-- **新增领域的门槛**：现有插件都放不下，且预计会有 3 个以上 skill 时，才新建插件。
+- **新增分类**：现有分类都放不下时才新增。
 
 ### 4.3 方法与项目事实分离
 
@@ -88,7 +87,7 @@ embedded-skills（本仓库 = 插件市场）
 
 ### 4.8 插件 hook：克制使用，必须可关闭
 
-- **决策**：只在需要于普通任务中途可靠发生、且能由脚本确定性判断的场景使用插件 hook。目前的用法只有 `emb-repo` 的 `PostToolUse`（Edit / Write）：改动启用了 hash 校验的受控文件后，提示更新 hash 或撤销对冻结文件的修改。
+- **决策**：只在需要于普通任务中途可靠发生、且能由脚本确定性判断的场景使用插件 hook。目前的用法只有 `emb-utils` 的 `PostToolUse`（Edit / Write）：改动启用了 hash 校验的受控文件后，提示更新 hash 或撤销对冻结文件的修改。
 - **何时用 hook 而不是 skill**：需要在**普通任务中途**可靠发生的动作（例如“改完受控文件要更新 hash”）不能指望 skill 被触发——实测未加 hook 时这类评测为 0/3；能由脚本确定性判断的场景，用 hook 注入一句具体提示，加上之后为 3/3。
 - **约束**：
   - **影响面大**：hook 会到达每一位安装该插件的使用者，因此 hook 必须提供 `userConfig` 开关，并在插件 README 中写明如何关闭。
@@ -100,12 +99,12 @@ embedded-skills（本仓库 = 插件市场）
 ## 5. 一次典型使用的数据流
 
 1. 用户在项目中说“把这份网表整理成主控的引脚文档”。
-2. Claude 根据描述选用 `emb-repo:mcu-pin-map`。
+2. Claude 根据描述选用 `emb-board:mcu-pin-map`。
 3. skill 从项目的文档和代码中得到目录约定和文档约定。
 4. skill 按自己的规则读取网表，产出引脚资料；没有依据的内容写“待确认”。
 
 ## 6. 演进方向
 
-- **共享概念**：`emb-project:issue-tracking` 定义的证据等级（L0–L4）和“结论绑定适用对象（板、硬件版本、固件版本）”适用于整个集合。其他 skill 在给出结论时沿用同一套等级与写法，引用 [证据等级](../plugins/emb-project/skills/issue-tracking/SKILL.md#证据等级)，不另起定义。
+- **共享概念**：`emb-product:issue-tracking` 定义的证据等级（L0–L4）和“结论绑定适用对象（板、硬件版本、固件版本）”适用于整个集合。其他 skill 在给出结论时沿用同一套等级与写法，引用 [证据等级](../plugins/emb-product/skills/issue-tracking/SKILL.md#证据等级)，不另起定义。
 - 积累到一定数量的 skill 后，评估是否增加跨插件的 agent（如串起“方案→驱动→验证→文档”的端到端流程）。
 - 当多个 skill 共享同一份参考资料（如通用的嵌入式审查清单）时，放在被依赖插件中，通过符号链接共享（市场内的符号链接在安装时会被解引用复制）。
