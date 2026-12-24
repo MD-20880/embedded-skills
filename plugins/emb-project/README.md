@@ -23,27 +23,6 @@
 
 > 状态说明：✅ 已发布（含评测用例）；📝 规划中（名称与范围可能调整）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
-## issue-tracking 一览
-
-**五条核心约定**：完没完一眼可见；结论绑定对象（板、硬件版本、固件版本）；不编造；证据分等级；一个 issue 只管一件事。
-
-| 类型 | 管什么 | 怎样算完 |
-| --- | --- | --- |
-| 问题 | 结论未知、会影响后续决定的事：选型、取舍、门槛、不确定算不算错 | 写出答案，决策人确认 |
-| 验证 | 对照已知规格或限值判断是否达标 | 判定通过或不通过，附证据 |
-| 缺陷 | 看到了现象，或按资料能确定是错的；原因可以还不知道 | 按处置方式完成。硬件缺陷：改板修复、软件规避、接受限制；软件缺陷：固件修复、软件规避、接受限制 |
-| 任务 | 做完就能直接验收的工作 | 交付并通过验收 |
-
-缺陷先定位、再归类：还没定位的标 `defect:tbd`，查出根因后换成 `defect:hw` 或 `defect:sw`；按根因定归属，不按修法定。三种归属用同一个模板。
-
-证据等级：L0 资料与计算 → L1 仿真与主机测试 → L2 台架实测 → L3 整机实测 → L4 认证与第三方测试。
-
-skill 提供 7 个工作流：新建、改写或迁移、判断能否关闭、记录结论、维护总览、阶段门禁检查、在项目中落地。所有改动外部系统的操作（新建、编辑、关闭 issue，打标签，发评论）都会先给你确认。
-
-- 完整方法：[references/method.md](skills/issue-tracking/references/method.md)
-- 完整示例（改写前后、能否关闭、DVT 门禁）：[references/examples.md](skills/issue-tracking/references/examples.md)
-- 可直接复制到项目的模板：[assets/templates/](skills/issue-tracking/assets/templates/)、GitHub issue 表单 [assets/github/](skills/issue-tracking/assets/github/)
-
 ## 与其他插件的分工
 
 | 场景 | 用哪个 |
@@ -55,7 +34,7 @@ skill 提供 7 个工作流：新建、改写或迁移、判断能否关闭、�
 
 ## 依赖的项目画像章节
 
-1 项目概述（当前阶段）、2 硬件清单（板与硬件版本的标准命名）、8 文档约定（issue 管理映射文档、执行流程文档的位置）；agent-tasks 另读 4 构建与烧录、5 目录约定、7 测试与验证。画像规范见 [profile-spec](../emb-repo/skills/project-profile/references/profile-spec.md)；项目中尚无画像时，先运行 `/emb-repo:project-profile`。
+agent-tasks 读取 2 硬件清单、4 构建与烧录、5 目录约定、7 测试与验证、8 文档约定；issue-tracking 不读取画像。画像规范见 [profile-spec](../emb-repo/skills/project-profile/references/profile-spec.md)；项目中尚无画像时，先运行 `/emb-repo:project-profile`。
 
 ## 安装
 
