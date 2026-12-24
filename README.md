@@ -38,15 +38,13 @@ claude plugin marketplace add MD-20880/embedded-skills --scope project
 
 | 插件 | 领域 | 已发布 skill | 说明 |
 | --- | --- | --- | --- |
-| [emb-repo](plugins/emb-repo/README.md) | 项目基础与 Repo 管理 | `artifact-conventions` | 受控文件登记、目录与构建约定、文档索引、版本发布 |
-| [emb-design](plugins/emb-design/README.md) | 方案设计 | — | 需求拆解、方案对比与选型、资源预算、ADR |
-| [emb-drivers](plugins/emb-drivers/README.md) | 外设驱动开发 | — | 从手册到驱动、寄存器映射、跨 MCU 移植 |
-| [emb-bringup](plugins/emb-bringup/README.md) | 板级 bring-up 与验证 | — | 上电清单、验证程序、软硬件问题定位、验证记录 |
+| [emb-repo](plugins/emb-repo/README.md) | 仓库管理 | `artifact-conventions` | 受控文件登记；MCU 引脚资料（`mcu-pin-map` 开发中） |
+| [emb-design](plugins/emb-design/README.md) | 方案设计 | `adr-write` | 架构决策记录（ADR） |
 | [emb-review](plugins/emb-review/README.md) | 嵌入式代码审查 | — | 中断与并发、内存与栈、可移植性专项审查 |
-| [emb-docs](plugins/emb-docs/README.md) | 工程文档 | — | 文档编写、改写与审查（`writing-style` 开发中）、协议规范、测试向量、规范与实现一致性、交付文档 |
+| [emb-docs](plugins/emb-docs/README.md) | 工程文档 | — | 文档编写、改写与审查（`writing-style` 开发中） |
 | [emb-project](plugins/emb-project/README.md) | 项目管理 | `issue-tracking` | issue（问题、验证、缺陷、任务）、证据等级、总览、EVT/DVT 阶段门禁 |
 
-每个插件 README 列出了已发布和规划中的 skill。
+每个插件 README 列出了它的 skill。
 
 ## 仓库结构
 
@@ -70,7 +68,7 @@ embedded-skills/
 | 约定 | 内容 | 详见 |
 | --- | --- | --- |
 | 分层 | skill 只写**通用方法**；项目事实写在各项目自己的文档和代码里 | [架构说明](docs/architecture.md) |
-| 命名 | 插件 `emb-<领域>`，skill 用 kebab-case 动宾或名词短语，调用形如 `/emb-drivers:driver-port` | [编写规范](docs/authoring-guide.md) |
+| 命名 | 插件 `emb-<领域>`，skill 用 kebab-case 动宾或名词短语，调用形如 `/emb-design:adr-write` | [编写规范](docs/authoring-guide.md) |
 | 语言 | 正文中文；`description` 中英并列，提升自动触发命中率 | [编写规范](docs/authoring-guide.md) |
 | 质量 | 每个 skill 至少一个正向和一个反向评测用例；PR 必须通过 lint 与官方校验 | [评测指南](docs/evals.md) |
 | 版本 | 每个插件独立语义化版本，改动即升版本并写 CHANGELOG | [发布流程](docs/release.md) |

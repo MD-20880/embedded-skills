@@ -2,6 +2,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.5.1] - 2026-12-24
+
+### 变更
+
+- 移除 README 中规划但没有实现的 skill，说明与现有 skill 一致。
+
 ## [0.5.0] - 2026-12-24
 
 ### 移除

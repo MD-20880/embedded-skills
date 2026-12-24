@@ -15,7 +15,7 @@ allowed-tools: Read Glob Grep Bash(python3 tools/*)
 
 - [docs/authoring-guide.md](../../../docs/authoring-guide.md)：写法规范（必须遵守）
 - [docs/evals.md](../../../docs/evals.md)：评测用例写法
-- 目标插件的 `README.md`：看看是否已有规划中的同类 skill
+- 目标插件的 `README.md`：看看是否已有同类 skill
 
 ## 流程
 
@@ -35,7 +35,7 @@ allowed-tools: Read Glob Grep Bash(python3 tools/*)
 
 ### 2. 定归属与命名
 
-按 authoring-guide 第 1 节确定插件与 skill 名，并检查是否与已有或规划中的 skill 重叠。把结论告诉用户，确认后继续。
+按 authoring-guide 第 1 节确定插件与 skill 名，并检查是否与已有的 skill 重叠。把结论告诉用户，确认后继续。
 
 ### 3. 生成骨架
 

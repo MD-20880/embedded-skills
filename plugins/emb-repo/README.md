@@ -1,24 +1,20 @@
 # emb-repo · 项目 Repo 管理
 
-维护嵌入式仓库的“地基”：受控文件登记、MCU 引脚资料、目录与构建、文档索引和版本发布。
+维护嵌入式仓库的“地基”：受控文件登记和 MCU 引脚资料。
 
 ## 适用场景
 
-- 新增板子 / 硬件版本 / 程序时按约定落位
-- 保持 README 与文档索引和实际目录一致
-- 发版时整理变更记录
+- 登记、修改或取代受控文件，检查登记表
+- 把网表整理成 MCU 引脚资料
 
 ## Skills
 
 | Skill | 调用方式 | 状态 | 作用 |
 | --- | --- | --- | --- |
 | [artifact-conventions](skills/artifact-conventions/SKILL.md) | `/emb-repo:artifact-conventions` | ✅ 已发布 | 用 YAML 登记表管理受控文件：哈希检查、冻结、历史追溯和基线导出 |
-| repo-layout | `/emb-repo:repo-layout` | 📝 规划中 | 梳理或执行目录与构建约定：新增板、硬件版本、程序时的落位与改动清单 |
-| docs-index-sync | `/emb-repo:docs-index-sync` | 📝 规划中 | 检查并同步 README、文档索引与实际目录 |
-| release-notes | `/emb-repo:release-notes` | 📝 规划中 | 整理版本变更记录与发布说明 |
 | [mcu-pin-map](skills/mcu-pin-map/SKILL.md) | `/emb-repo:mcu-pin-map` | 🚧 开发中 | 把网表整理成单个 MCU 的引脚与连接资料，检查已有资料是否过期 |
 
-> 状态说明：✅ 已发布（含评测用例）；🚧 开发中（实现和评测用例已加入，正式行为评测待运行）；📝 规划中（名称与范围可能调整）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
+> 状态说明：✅ 已发布（含评测用例）；🚧 开发中（实现和评测用例已加入，正式行为评测待运行）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 ## 受控文件 hash 提醒
 

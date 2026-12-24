@@ -9,21 +9,19 @@
 
 | 工作内容 | 插件 |
 | --- | --- |
-| 立项、需求拆解、选型、资源预算、架构决策 | `emb-design` |
-| 读芯片手册、写 / 移植外设驱动、总线抽象 | `emb-drivers` |
-| 新板上电、验证程序、软硬件问题定位、验证记录 | `emb-bringup` |
+| 架构决策 | `emb-design` |
 | 审查代码中的嵌入式特有风险 | `emb-review` |
-| 协议规范、测试向量、规范与实现一致性、交付文档 | `emb-docs` |
-| issue 管理、验证矩阵、项目总览、阶段门禁、风险与变更管理 | `emb-project` |
-| 受控文件登记、目录与构建约定、文档索引、版本发布 | `emb-repo` |
+| 文档的编写、改写与审查 | `emb-docs` |
+| issue 管理、验证矩阵、项目总览、阶段门禁 | `emb-project` |
+| 受控文件登记、MCU 引脚资料 | `emb-repo` |
 
-跨领域的工作，按**主要产出物**归属：产出是驱动代码 → `emb-drivers`；产出是审查报告 → `emb-review`。
+跨领域的工作，按**主要产出物**归属：产出是决策记录 → `emb-design`；产出是审查报告 → `emb-review`。
 
 ### 1.2 命名
 
-- skill 名：kebab-case，用动宾或名词短语，说明“做什么”，不要写成“关于什么”。好：`driver-port`、`protocol-spec`；差：`i2c`、`helper`。**【lint】**
+- skill 名：kebab-case，用动宾或名词短语，说明“做什么”，不要写成“关于什么”。好：`adr-write`、`issue-tracking`；差：`i2c`、`helper`。**【lint】**
 - 目录名与 frontmatter `name` 一致。**【lint】**
-- 调用形式为 `/<插件>:<skill>`，起名时连起来读一遍，例如 `/emb-review:isr-concurrency-audit`。
+- 调用形式为 `/<插件>:<skill>`，起名时连起来读一遍，例如 `/emb-design:adr-write`。
 
 ### 1.3 粒度
 

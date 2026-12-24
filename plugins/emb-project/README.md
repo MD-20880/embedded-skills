@@ -15,18 +15,14 @@
 | Skill | 调用方式 | 状态 | 作用 |
 | --- | --- | --- | --- |
 | [issue-tracking](skills/issue-tracking/SKILL.md) | `/emb-project:issue-tracking` | ✅ 已发布 | 四类 issue（问题、验证、缺陷、任务）的写法与关闭方式，证据等级 L0–L4，总览与阶段门禁检查 |
-| risk-register | `/emb-project:risk-register` | 📝 规划中 | 项目风险登记与跟踪：概率、影响、触发条件、应对措施、复核节奏 |
-| status-report | `/emb-project:status-report` | 📝 规划中 | 从 issue 总览生成周报 / 阶段状态汇报 |
-| change-control | `/emb-project:change-control` | 📝 规划中 | 设计变更（ECN）管理：变更原因、影响范围、涉及的板与版本、验证要求 |
 
-> 状态说明：✅ 已发布（含评测用例）；📝 规划中（名称与范围可能调整）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
+> 状态说明：✅ 已发布（含评测用例）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 ## 与其他插件的分工
 
 | 场景 | 用哪个 |
 | --- | --- |
 | 验证项的判据、判定与关闭（“过没过”） | `emb-project:issue-tracking` |
-| 上板验证的过程记录（怎么测的、波形、日志） | `emb-bringup:validation-record`（规划中），记录链接到对应的验证 issue 作为证据 |
 | 技术方案的取舍与决策记录 | `emb-design:adr-write`；对应的“问题”issue 以 ADR 作为答案，问题 issue 的“决策记录”链接 ADR |
 
 ## 安装

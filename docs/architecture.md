@@ -17,11 +17,9 @@
 ```text
 embedded-skills（本仓库 = 插件市场）
 └── marketplace.json
-    ├── emb-repo ─────── artifact-conventions …
-    ├── emb-design   ┐
-    ├── emb-drivers  │
-    ├── emb-bringup  ├── 各插件独立安装
-    ├── emb-review   │
+    ├── emb-repo     ┐
+    ├── emb-design   │
+    ├── emb-review   ├── 各插件独立安装
     ├── emb-docs     │
     └── emb-project  ┘
             │
@@ -54,8 +52,8 @@ embedded-skills（本仓库 = 插件市场）
 
 ### 4.2 按工作领域拆分为多个插件
 
-- **决策**：7 个插件 `emb-design / emb-drivers / emb-bringup / emb-review / emb-docs / emb-project / emb-repo`。
-- **理由**：skill 数量增长后仍然好找；每个插件独立版本，改动影响面小；插件名就是调用前缀，`/emb-drivers:driver-port` 一眼可知领域。
+- **决策**：5 个插件 `emb-design / emb-review / emb-docs / emb-project / emb-repo`。
+- **理由**：skill 数量增长后仍然好找；每个插件独立版本，改动影响面小；插件名就是调用前缀，`/emb-design:adr-write` 一眼可知领域。
 - **命名前缀 `emb-`**：插件名是全局命名空间，加前缀可以避免与用户安装的其他插件（如通用的 `docs`、`review`）冲突。
 - **新增领域的门槛**：现有插件都放不下，且预计会有 3 个以上 skill 时，才新建插件。
 
@@ -102,13 +100,13 @@ embedded-skills（本仓库 = 插件市场）
 
 ## 5. 一次典型使用的数据流
 
-1. 用户在项目中说“帮我给 BMI270 写 I2C 驱动”。
-2. Claude 根据描述选用 `emb-drivers:driver-from-datasheet`。
-3. skill 从项目的文档和代码中得到 MCU、HAL、驱动目录约定和编码约定。
-4. skill 按自己的流程读取芯片手册，产出驱动；没有依据的数值先向用户确认。
+1. 用户在项目中说“把这份网表整理成主控的引脚文档”。
+2. Claude 根据描述选用 `emb-repo:mcu-pin-map`。
+3. skill 从项目的文档和代码中得到目录约定和文档约定。
+4. skill 按自己的规则读取网表，产出引脚资料；没有依据的内容写“待确认”。
 
 ## 6. 演进方向
 
-- **共享概念**：`emb-project:issue-tracking` 定义的证据等级（L0–L4）和“结论绑定适用对象（板、硬件版本、固件版本）”适用于整个集合。后续 `emb-bringup`、`emb-review` 的 skill 在给出结论时沿用同一套等级与写法，引用 [证据等级](../plugins/emb-project/skills/issue-tracking/SKILL.md#证据等级)，不另起定义。
+- **共享概念**：`emb-project:issue-tracking` 定义的证据等级（L0–L4）和“结论绑定适用对象（板、硬件版本、固件版本）”适用于整个集合。其他 skill 在给出结论时沿用同一套等级与写法，引用 [证据等级](../plugins/emb-project/skills/issue-tracking/SKILL.md#证据等级)，不另起定义。
 - 积累到一定数量的 skill 后，评估是否增加跨插件的 agent（如串起“方案→驱动→验证→文档”的端到端流程）。
 - 当多个 skill 共享同一份参考资料（如通用的嵌入式审查清单）时，放在被依赖插件中，通过符号链接共享（市场内的符号链接在安装时会被解引用复制）。

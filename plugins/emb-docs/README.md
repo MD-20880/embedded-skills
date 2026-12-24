@@ -6,22 +6,14 @@
 
 - 将设计资料或测试记录整理成可独立查阅的文档
 - 修订既有文档，审查歧义、约束变化和证据范围
-- 定义板间 / 设备间通信协议
-- 为协议生成测试向量与校验脚本
-- 检查规范与代码实现是否一致
-- 编写交付、验收类文档
 
 ## Skills
 
 | Skill | 调用方式 | 状态 | 作用 |
 | --- | --- | --- | --- |
-| protocol-spec | `/emb-docs:protocol-spec` | 📝 规划中 | 编写协议规范：帧格式、字段、状态机、时序、错误处理、版本演进 |
-| test-vectors | `/emb-docs:test-vectors` | 📝 规划中 | 从协议规范生成测试向量与自动校验脚本 |
-| spec-impl-consistency | `/emb-docs:spec-impl-consistency` | 📝 规划中 | 逐条比对规范与实现，输出差异清单 |
-| delivery-doc | `/emb-docs:delivery-doc` | 📝 规划中 | 编写交付与验收文档：范围、验收项、判据、记录模板 |
 | [writing-style](skills/writing-style/SKILL.md) | `/emb-docs:writing-style` | 🚧 开发中 | 编写、改写或只读审查工程文档，保留原始约束和证据范围 |
 
-> 状态说明：✅ 已发布（含评测用例）；🚧 开发中（已提供用例，行为评测待运行）；📝 规划中（名称与范围可能调整）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
+> 状态说明：✅ 已发布（含评测用例）；🚧 开发中（已提供用例，行为评测待运行）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 ## 写作风格
 
