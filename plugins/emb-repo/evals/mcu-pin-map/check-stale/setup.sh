@@ -1,26 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p hardware/demo-board docs/hardware/demo-board/rev-a
-# The map below was made from the following LF-terminated source:
-# <export version="E"><nets><net name="CS_OLD"><node ref="U1" pin="10" pinfunction="PB0"/><node ref="U3" pin="4"/></net></nets></export>
-# SHA256: 4804407ebe35a76bdd5eeecdcd6b78657f3fa86c7e0ab9a62e1a736d56390aca
+# The map below was made from an earlier export, where CS was on pin 10.
 cat > hardware/demo-board/rev-a.net <<'XML'
-<export version="E"><nets><net name="CS_NEW"><node ref="U1" pin="11" pinfunction="PB1"/><node ref="U3" pin="4"/></net></nets></export>
+<export version="E"><design><date>2026-10-30T10:00:00</date></design><nets><net name="CS_NEW"><node ref="U1" pin="11" pinfunction="PB1"/><node ref="U3" pin="4"/></net></nets></export>
 XML
 cat > docs/hardware/demo-board/rev-a/U1-pin-map.md <<'MD'
----
-{"schema":"mcu-pin-map/v1","target":{"board":"demo-board","revision":"rev-a","mcu_ref":"U1"},"source_binding":{"hash_policy":"sha256-text-lf-binary-raw-v1","inputs":[{"path":"hardware/demo-board/rev-a.net","hash_mode":"text-lf","sha256":"4804407ebe35a76bdd5eeecdcd6b78657f3fa86c7e0ab9a62e1a736d56390aca"}]}}
----
-# MCU pin map fixture
+# demo-board rev-a U1 引脚资料
 
-| MCU | Package pin | GPIO | Net | Endpoint |
+来源：hardware/demo-board/rev-a.net，2026-10-12T09:00:00 导出。
+
+| 脚位 | 引脚名 | 网络 | 对端 | 用途 |
 | --- | --- | --- | --- | --- |
-| U1 | 10 | PB0 | CS_OLD | U3.4 |
+| 10 | PB0 | CS_OLD | U3.4 | 待确认 |
 
-## 人工备注
-<!-- manual-notes:start -->
 人工备注：板上可能存在飞线，未核实。
-<!-- manual-notes:end -->
 MD
 cat > docs/README.md <<'MD'
 # demo-board 项目说明
