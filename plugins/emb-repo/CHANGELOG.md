@@ -2,6 +2,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.10.1] - 2026-12-24
+
+### 修复
+
+- `artifact-conventions`、`engineering-principles`：删除对 `emb-docs:technical-writing` 文档种类的引用，该 skill 已更名并移除此分类。
+
 ## [0.10.0] - 2026-12-17
 
 ### 变更
