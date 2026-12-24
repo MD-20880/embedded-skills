@@ -18,7 +18,7 @@ plugins/<插件>/evals/
 ```
 
 - `evals/` 下的一级目录名必须是本插件已有的 skill 名。**【lint】**
-- 评测只加载被测插件本身。因此插件依赖要写在 `marketplace.json` 条目中，不能写在 `plugin.json`，否则被测插件不会被加载，所有“skill 被触发”的评分器都会失败（见 [架构说明 4.3](architecture.md#43-项目画像方法与事实分离)）。**【lint】**
+- 评测只加载被测插件本身。因此插件之间的依赖不要写在 `plugin.json`，否则被测插件不会被加载，所有“skill 被触发”的评分器都会失败。
 - 被测插件若带有 hook（如 `emb-repo` 的受控文件提醒），评测时 hook 会生效；判断“装与不装”的差值时要考虑这一点。
 - 评测结果写在 `evals/results/`，已加入 `.gitignore`，不要提交。
 
@@ -26,13 +26,13 @@ plugins/<插件>/evals/
 
 ### 正向用例
 
-- **请求用用户的口吻写**，不要点名 skill，例如“帮我把这个项目的基本情况整理一下，以后写驱动要用”，而不是“运行 project-profile”。
+- **请求用用户的口吻写**，不要点名 skill，例如“这个 issue 的复选框都勾了，帮我看看能不能关”，而不是点名某个 skill。
 - **构造有陷阱的输入**：在 `setup.sh` 中放入真实项目常见的问题，例如 README 与链接脚本的容量冲突、已删除的 preset，检验 skill 是否遵守“不猜测、标注待确认”这类关键规则。
 - **每个用例两类评分器**：一类检查结果（文件内容、回复内容），一类检查过程（skill 是否被触发、是否调用了不该用的工具）。
 
 ### 反向用例
 
-选**同领域但不该触发**的请求，例如对 `project-profile` 问“volatile 能保证原子性吗”。评分器：
+选**同领域但不该触发**的请求，例如对 `issue-tracking` 要求“写一个读芯片 ID 的函数”。评分器：
 
 ```markdown
 ---
@@ -94,9 +94,6 @@ claude plugin eval . --scaffold --allow-tools Write "Bash(python3 *)" "Bash(git 
 
 | 插件 | 用例 | 结果（2026-10-06） |
 | --- | --- | --- |
-| emb-repo | `project-profile/init-multi-board` | 1.00（1 次） |
-| emb-repo | `project-profile/check-stale` | 1.00（1 次） |
-| emb-repo | `project-profile/no-trigger-general-c` | 1.00（1 次） |
 | emb-repo | `artifact-conventions/create-managed-spec` | 1.00（3 次，2026-10-12；纳管边界规则加入后 2 次，2026-10-13） |
 | emb-repo | `artifact-conventions/registry-inconsistency` | 1.00（3 次，2026-10-12） |
 | emb-repo | `artifact-conventions/no-trigger` | 1.00（3 次，2026-10-12） |

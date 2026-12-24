@@ -20,10 +20,6 @@
 
 > 状态说明：✅ 已发布（含评测用例）；📝 规划中（名称与范围可能调整）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
-## 依赖的项目画像章节
-
-2 硬件清单、3 软件栈、5 目录约定、6 编码约定。画像规范见 [profile-spec](../emb-repo/skills/project-profile/references/profile-spec.md)；项目中尚无画像时，先运行 `/emb-repo:project-profile`。
-
 ## 安装
 
 ```text

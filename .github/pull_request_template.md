@@ -14,4 +14,3 @@
 - [ ] `claude plugin validate . --strict` 通过
 - [ ] 涉及 skill 行为的改动已本地运行相关评测（填写用例与分数）：
 - [ ] 插件 README 的 Skills 表与 CHANGELOG 已更新
-- [ ] 如修改了项目画像规范，已检查所有读取画像的 skill

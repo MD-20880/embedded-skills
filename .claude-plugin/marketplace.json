@@ -9,60 +9,42 @@
       "name": "emb-design",
       "source": "./plugins/emb-design",
       "description": "嵌入式方案设计：需求拆解、方案对比与选型、资源预算、架构决策记录（ADR）。Embedded solution design: requirements, trade-off analysis, resource budgets, ADRs.",
-      "category": "embedded",
-      "dependencies": [
-        "emb-repo"
-      ]
+      "category": "embedded"
     },
     {
       "name": "emb-drivers",
       "source": "./plugins/emb-drivers",
       "description": "外设驱动开发：从芯片手册提取寄存器与时序、编写与移植 I2C/SPI/UART 等外设驱动。Peripheral driver development from datasheets, porting across MCUs.",
-      "category": "embedded",
-      "dependencies": [
-        "emb-repo"
-      ]
+      "category": "embedded"
     },
     {
       "name": "emb-bringup",
       "source": "./plugins/emb-bringup",
       "description": "板级 bring-up 与验证：上电检查、验证程序、软硬件问题定位、验证记录归档。Board bring-up, validation programs, HW/SW triage, validation records.",
-      "category": "embedded",
-      "dependencies": [
-        "emb-repo"
-      ]
+      "category": "embedded"
     },
     {
       "name": "emb-review",
       "source": "./plugins/emb-review",
       "description": "嵌入式代码审查：中断与并发、内存与栈、时序、可移植性等专项审查。Embedded code review: ISR/concurrency, memory/stack, timing, portability.",
-      "category": "embedded",
-      "dependencies": [
-        "emb-repo"
-      ]
+      "category": "embedded"
     },
     {
       "name": "emb-docs",
       "source": "./plugins/emb-docs",
       "description": "工程文档编写、改写与审查，覆盖协议、设计及交付文档。Write, rewrite, and review engineering documentation, including protocols, designs, and delivery documents.",
-      "category": "embedded",
-      "dependencies": [
-        "emb-repo"
-      ]
+      "category": "embedded"
     },
     {
       "name": "emb-project",
       "source": "./plugins/emb-project",
       "description": "嵌入式产品开发的项目管理：issue（问题、验证、缺陷、任务）、验证矩阵、总览与 EVT/DVT/PVT/MP 阶段门禁。Project management for embedded product development: issues, verification matrices, overviews and stage gates.",
-      "category": "embedded",
-      "dependencies": [
-        "emb-repo"
-      ]
+      "category": "embedded"
     },
     {
       "name": "emb-repo",
       "source": "./plugins/emb-repo",
-      "description": "嵌入式项目基础：项目画像、文档/构建目录和版本管理。Embedded project foundations: project profile and repository management.",
+      "description": "嵌入式仓库管理：受控文件登记、MCU 引脚资料、文档/构建目录和版本管理。Embedded repository management: controlled document registry, MCU pin maps, layout and releases.",
       "category": "embedded"
     }
   ]

@@ -112,8 +112,6 @@ def lint_marketplace(r):
             r.error(where, "版本号只写在插件的 plugin.json，市场条目中不要写 version")
         if not entry.get("description"):
             r.error(where, "缺少 description")
-        if name != "emb-repo" and "emb-repo" not in (entry.get("dependencies") or []):
-            r.error(where, "领域插件须在条目中声明 \"dependencies\": [\"emb-repo\"]（项目画像能力）")
     plugins_dir = os.path.join(ROOT, "plugins")
     on_disk = {d for d in os.listdir(plugins_dir) if os.path.isdir(os.path.join(plugins_dir, d))}
     for d in sorted(on_disk - listed):
@@ -223,8 +221,6 @@ def lint_skill(r, plugin, plugin_root, skill, readme_text):
         if res.returncode != 0:
             detail = "; ".join(l for l in res.stdout.splitlines() if l.startswith("FAIL")) or res.stderr.strip()
             r.error(rel(selfcheck), f"skill 自检未通过：{detail}")
-    if skill != "project-profile" and "embedded-profile.md" not in body:
-        r.warn(where, "未读取项目画像 `docs/embedded-profile.md`；需要项目事实的 skill 应按 profile-spec 第 6 节读取")
     if f"skills/{skill}/SKILL.md" not in readme_text:
         r.error(f"plugins/{plugin}/README.md", f"Skills 表中缺少指向 `skills/{skill}/SKILL.md` 的链接")
     lint_evals(r, plugin_root, skill)

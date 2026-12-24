@@ -2,6 +2,16 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.13.0] - 2026-12-24
+
+### 移除
+
+- **不兼容**：删除 `project-profile` 及其画像规范、扫描脚本和评测用例，不再提供 `/emb-repo:project-profile`。项目中已有的 `docs/embedded-profile.md` 不受影响，本仓库的 skill 不再读取它。
+
+### 变更
+
+- `mcu-pin-map`：板卡和目录信息改为从项目自己的文档和代码中读取。
+
 ## [0.12.0] - 2026-12-24
 
 ### 变更
