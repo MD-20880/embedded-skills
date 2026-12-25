@@ -1,0 +1,29 @@
+{
+  "name": "emb-mgmt",
+  "displayName": "Embedded Management",
+  "version": "0.15.0",
+  "description": "管理：issue（问题、验证、缺陷、任务）、验证矩阵、总览与 EVT/DVT/PVT/MP 阶段门禁，以及受控文件登记。Management: issues, verification matrices, overviews, stage gates and a controlled document registry.",
+  "author": {
+    "name": "MD-20880"
+  },
+  "repository": "https://github.com/MD-20880/embedded-skills",
+  "keywords": [
+    "embedded",
+    "project",
+    "issue",
+    "verification",
+    "evt",
+    "dvt",
+    "stage-gate",
+    "artifacts",
+    "registry"
+  ],
+  "userConfig": {
+    "integrity_reminders": {
+      "type": "boolean",
+      "title": "受控文件 hash 提醒 / Registry hash reminders",
+      "description": "开启时，在启用了 integrity: sha256 的项目中编辑受控文件后，提醒更新登记表 hash；编辑冻结文件时提醒撤销。只注入提示，不拦截。On: after editing a managed file, remind to update its registry hash.",
+      "default": true
+    }
+  }
+}
