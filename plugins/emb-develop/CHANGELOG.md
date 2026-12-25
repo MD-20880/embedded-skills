@@ -8,6 +8,10 @@
 
 - `mcu-pin-map` 正式发布，内容不变。
 
+### 修复
+
+- `mcu-pin-map/no-trigger` 的评分器 `answer-scope` 使用了 JavaScript 不支持的正则写法。
+
 ## [0.1.0] - 2026-12-25
 
 ### 新增
