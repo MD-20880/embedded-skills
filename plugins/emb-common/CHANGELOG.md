@@ -1,6 +1,12 @@
-# emb-docs 变更记录
+# emb-common 变更记录
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [0.5.0] - 2026-12-25
+
+### 变更
+
+- **不兼容**：插件由 `emb-docs` 改名为 `emb-common`，收录各阶段都会用到的 skill。`writing-style` 内容不变，调用改为 `/emb-common:writing-style`。以下为改名前的记录。
 
 ## [0.4.1] - 2026-12-24
 

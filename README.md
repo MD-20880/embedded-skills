@@ -42,7 +42,7 @@ claude plugin marketplace add MD-20880/embedded-skills --scope project
 | [emb-review](plugins/emb-review/README.md) | 嵌入式代码审查 | — | 中断与并发、内存与栈、可移植性专项审查 |
 | [emb-develop](plugins/emb-develop/README.md) | 开发 | — | MCU 引脚资料（`mcu-pin-map` 开发中） |
 | [emb-mgmt](plugins/emb-mgmt/README.md) | 管理 | `issue-tracking`、`artifact-conventions` | issue（问题、验证、缺陷、任务）、证据等级、总览、EVT/DVT 阶段门禁；受控文件登记 |
-| [emb-docs](plugins/emb-docs/README.md) | 各阶段共用的工程文档 | — | 文档编写、改写与审查（`writing-style` 开发中） |
+| [emb-common](plugins/emb-common/README.md) | 各阶段通用 | — | 文档编写、改写与审查（`writing-style` 开发中） |
 
 每个插件 README 列出了它的 skill。
 

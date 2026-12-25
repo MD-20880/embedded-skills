@@ -21,7 +21,7 @@ embedded-skills（本仓库 = 插件市场）
     ├── emb-review   │
     ├── emb-develop  ├── 各插件独立安装
     ├── emb-mgmt     │
-    └── emb-docs     ┘
+    └── emb-common   ┘
             │
             │ /plugin install
             ▼
@@ -52,7 +52,7 @@ embedded-skills（本仓库 = 插件市场）
 
 ### 4.2 按工作领域拆分为多个插件
 
-- **决策**：按工作阶段分为 `emb-design`（设计）、`emb-review`（审查）、`emb-develop`（开发）和 `emb-mgmt`（管理）；`emb-docs` 是各阶段共用的统一写作规范。
+- **决策**：按工作阶段分为 `emb-design`（设计）、`emb-review`（审查）、`emb-develop`（开发）和 `emb-mgmt`（管理）；`emb-common` 收录多个阶段都会用到的 skill。
 - **理由**：skill 数量增长后仍然好找；每个插件独立版本，改动影响面小；插件名就是调用前缀，`/emb-design:adr-write` 一眼可知领域。
 - **命名前缀 `emb-`**：插件名是全局命名空间，加前缀可以避免与用户安装的其他插件（如通用的 `docs`、`review`）冲突。
 - **新增领域的门槛**：现有插件都放不下，且预计会有 3 个以上 skill 时，才新建插件。

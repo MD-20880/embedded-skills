@@ -30,9 +30,9 @@
       "category": "embedded"
     },
     {
-      "name": "emb-docs",
-      "source": "./plugins/emb-docs",
-      "description": "工程文档的编写、改写与审查。Write, rewrite, and review engineering documentation.",
+      "name": "emb-common",
+      "source": "./plugins/emb-common",
+      "description": "通用：各阶段都会用到的 skill，目前提供工程文档的编写、改写与审查。Common skills used across stages; currently writing, rewriting and reviewing engineering documentation.",
       "category": "embedded"
     }
   ],
@@ -40,6 +40,7 @@
     "emb-drivers": null,
     "emb-bringup": null,
     "emb-project": "emb-mgmt",
-    "emb-repo": "emb-mgmt"
+    "emb-repo": "emb-mgmt",
+    "emb-docs": "emb-common"
   }
 }
