@@ -6,7 +6,7 @@
 
 ### 变更
 
-- **不兼容**：插件由 `emb-docs` 改名为 `emb-common`，收录各阶段都会用到的 skill。`writing-style` 内容不变，调用改为 `/emb-common:writing-style`。以下为改名前的记录。
+- **不兼容**：插件由 `emb-docs` 改名为 `emb-common`，收录多种职责都会用到的 skill。`writing-style` 内容不变，调用改为 `/emb-common:writing-style`。以下为改名前的记录。
 
 ## [0.4.1] - 2026-12-24
 

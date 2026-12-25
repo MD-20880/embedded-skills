@@ -1,10 +1,10 @@
 # emb-common · 通用
 
-各阶段都会用到的 skill。
+多种职责都会用到的 skill。
 
 ## 收录标准
 
-多个阶段都会用到的 skill 放在这里；只属于一个阶段的，放到对应的 `emb-design`、`emb-review`、`emb-develop` 或 `emb-mgmt`。
+多种职责都会用到的 skill 放在这里；只属于一种职责的，放到对应的 `emb-design`、`emb-review`、`emb-develop` 或 `emb-mgmt`。
 
 ## Skills
 

@@ -32,7 +32,7 @@
     {
       "name": "emb-common",
       "source": "./plugins/emb-common",
-      "description": "通用：各阶段都会用到的 skill，目前提供工程文档的编写、改写与审查。Common skills used across stages; currently writing, rewriting and reviewing engineering documentation.",
+      "description": "通用：多种职责都会用到的 skill，目前提供工程文档的编写、改写与审查。Common skills shared across responsibilities; currently writing, rewriting and reviewing engineering documentation.",
       "category": "embedded"
     }
   ],
