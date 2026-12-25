@@ -10,9 +10,9 @@
 
 | Skill | 调用方式 | 状态 | 作用 |
 | --- | --- | --- | --- |
-| [writing-style](skills/writing-style/SKILL.md) | `/emb-common:writing-style` | 🚧 开发中 | 编写、改写或只读审查工程文档，保留原始约束和证据范围 |
+| [writing-style](skills/writing-style/SKILL.md) | `/emb-common:writing-style` | ✅ 已发布 | 编写、改写或只读审查工程文档，保留原始约束和证据范围 |
 
-> 状态说明：✅ 已发布（含评测用例）；🚧 开发中（已提供用例，行为评测待运行）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
+> 状态说明：✅ 已发布（含评测用例）。新增 skill 的流程见仓库根目录 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 ## writing-style 用法
 

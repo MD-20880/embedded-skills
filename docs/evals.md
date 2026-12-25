@@ -105,3 +105,13 @@ claude plugin eval . --scaffold --allow-tools Write "Bash(python3 *)" "Bash(git 
 | emb-mgmt | `issue-tracking/no-trigger-driver-code` | 1.00（3 次） |
 | emb-mgmt | `issue-tracking/triage-symptom-vs-risk` | 1.00（1 次） |
 | emb-design | `adr-write/no-trigger` | 1.00（1 次） |
+| emb-develop | `mcu-pin-map/basic` | 通过（1 次，2026-12-25，子 agent 模拟） |
+| emb-develop | `mcu-pin-map/check-stale` | 通过（1 次，2026-12-25，子 agent 模拟） |
+| emb-develop | `mcu-pin-map/no-trigger` | 通过（1 次，2026-12-25，子 agent 模拟） |
+| emb-common | `writing-style/context-free` | 通过（1 次，2026-12-25，子 agent 模拟） |
+| emb-common | `writing-style/no-trigger` | 通过（1 次，2026-12-25，子 agent 模拟） |
+| emb-common | `writing-style/review-evidence` | 通过（1 次，2026-12-25，子 agent 模拟） |
+| emb-common | `writing-style/rewrite-constraints` | 通过（1 次，2026-12-25，子 agent 模拟） |
+| emb-common | `writing-style/write-design-document` | 通过（1 次，2026-12-25，子 agent 模拟） |
+
+标注“子 agent 模拟”的结果不是由 `claude plugin eval` 得出：每个用例由一个干净上下文的子 agent 执行，按相同的评分器判定；没有不装插件的对照，也没有分数。

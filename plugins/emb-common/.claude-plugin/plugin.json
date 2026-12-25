@@ -1,7 +1,7 @@
 {
   "name": "emb-common",
   "displayName": "Embedded Common",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "通用：多种职责都会用到的 skill，目前提供工程文档的编写、改写与审查。Common skills shared across responsibilities; currently writing, rewriting and reviewing engineering documentation.",
   "author": {
     "name": "MD-20880"
