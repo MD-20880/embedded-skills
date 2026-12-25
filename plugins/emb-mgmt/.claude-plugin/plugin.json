@@ -1,23 +1,22 @@
 {
-  "name": "emb-repo",
-  "displayName": "Embedded Repo",
-  "version": "0.14.1",
-  "description": "嵌入式仓库管理：受控文件登记和 MCU 引脚资料。Embedded repository management: controlled document registry and MCU pin maps.",
+  "name": "emb-mgmt",
+  "displayName": "Embedded Management",
+  "version": "0.15.0",
+  "description": "管理：issue（问题、验证、缺陷、任务）、验证矩阵、总览与 EVT/DVT/PVT/MP 阶段门禁，以及受控文件登记。Management: issues, verification matrices, overviews, stage gates and a controlled document registry.",
   "author": {
     "name": "MD-20880"
   },
   "repository": "https://github.com/MD-20880/embedded-skills",
   "keywords": [
     "embedded",
-    "repo",
-    "cmake",
-    "release",
-    "documentation",
-    "knowledge",
-    "adr",
+    "project",
+    "issue",
+    "verification",
+    "evt",
+    "dvt",
+    "stage-gate",
     "artifacts",
-    "registry",
-    "mcu-pin-map"
+    "registry"
   ],
   "userConfig": {
     "integrity_reminders": {

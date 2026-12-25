@@ -11,11 +11,11 @@
 | --- | --- |
 | 架构决策 | `emb-design` |
 | 审查代码中的嵌入式特有风险 | `emb-review` |
-| 文档的编写、改写与审查 | `emb-docs` |
-| issue 管理、验证矩阵、项目总览、阶段门禁 | `emb-project` |
-| 受控文件登记、MCU 引脚资料 | `emb-repo` |
+| 开发中直接使用的资料和工具，如 MCU 引脚资料 | `emb-develop` |
+| issue 管理、验证矩阵、项目总览、阶段门禁、受控文件登记 | `emb-mgmt` |
+| 多种职责都会用到的工作，如文档的编写、改写与审查 | `emb-common` |
 
-跨领域的工作，按**主要产出物**归属：产出是决策记录 → `emb-design`；产出是审查报告 → `emb-review`。
+涉及多种职责的工作，按**主要产出物**归属：产出是决策记录 → `emb-design`；产出是审查报告 → `emb-review`。
 
 ### 1.2 命名
 
@@ -92,7 +92,7 @@ description 决定 Claude 何时自动选用这个 skill，是最重要的一行
    - 需要项目事实时，写明从项目的哪些文档和代码中读取。
    - 每一步写“做什么、怎么判断做完了”，不写背景故事。
    - 需要用户决策的地方明确写“向用户确认”。
-   - 结论涉及“是否通过 / 是否成立”时，沿用 `emb-project:issue-tracking` 的证据等级 L0–L4 和适用对象写法（[证据等级](../plugins/emb-project/skills/issue-tracking/SKILL.md#证据等级)）。
+   - 结论涉及“是否通过 / 是否成立”时，沿用 `emb-mgmt:issue-tracking` 的证据等级 L0–L4 和适用对象写法（[证据等级](../plugins/emb-mgmt/skills/issue-tracking/SKILL.md#证据等级)）。
 4. **自检清单**：交付前逐项核对的检查项。
 5. **汇报格式**：结论 → 产出物位置 → 待确认问题 → 建议的下一步。
 6. **约束**：不做的事，以及哪些高风险操作需要用户确认。

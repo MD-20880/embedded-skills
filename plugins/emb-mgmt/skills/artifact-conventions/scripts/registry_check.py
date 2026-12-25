@@ -47,7 +47,7 @@ Requires PyYAML for reading the registry (pip install pyyaml).
 Copied into a project, this file is self-contained.
 
 Origin: github.com/MD-20880/embedded-skills,
-plugins/emb-repo/skills/artifact-conventions/scripts/registry_check.py.
+plugins/emb-mgmt/skills/artifact-conventions/scripts/registry_check.py.
 When upgrading a project copy, replace the whole file.
 """
 

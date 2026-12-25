@@ -11,5 +11,5 @@ for py in python3 python "py -3"; do
     exec $py "$@"
   fi
 done
-echo "emb-repo: 找不到可用的 Python 3.8+（已尝试 python3、python、py -3），hook 未运行。请安装 Python 并加入 PATH。" >&2
+echo "emb-mgmt: 找不到可用的 Python 3.8+（已尝试 python3、python、py -3），hook 未运行。请安装 Python 并加入 PATH。" >&2
 exit 1

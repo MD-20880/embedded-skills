@@ -1,6 +1,14 @@
-# emb-repo 变更记录
+# emb-mgmt 变更记录
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [0.15.0] - 2026-12-25
+
+### 变更
+
+- **不兼容**：`emb-repo` 与 `emb-project` 合并为 `emb-mgmt`。0.14.1 及以前是 `emb-repo` 的记录。
+- 移入 `issue-tracking`（原 `emb-project` 0.5.1），内容不变，调用改为 `/emb-mgmt:issue-tracking`。
+- 移出 `mcu-pin-map`，见 `emb-develop`。
 
 ## [0.14.1] - 2026-12-24
 

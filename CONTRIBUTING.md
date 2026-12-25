@@ -14,7 +14,7 @@
 
 ```bash
 claude plugin marketplace add ./           # 在本仓库根目录执行
-claude plugin install emb-repo@embedded-skills
+claude plugin install emb-mgmt@embedded-skills
 ```
 
 ## 新增一个 skill
